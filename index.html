@@ -418,7 +418,10 @@ const sfx={
  hiss(){noise(.7,.7,3000,0,'highpass')},
  scream(){const c=ac();if(!c||A.muted)return;const t=c.currentTime;const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(820,t+.25);o.frequency.exponentialRampToValueAtTime(600,t+1.1);l.frequency.value=9;lg.gain.value=40;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);o.connect(g);g.connect(A.master);o.start(t);l.start(t);o.stop(t+1.4);l.stop(t+1.4);noise(1.1,.5,2500,0,'bandpass')},
  snore(){noise(1.1,.35,260,0,'lowpass')},
- coin(){tone(988,.08,'square',.08);tone(1319,.3,'square',.08,.08)}
+ coin(){tone(988,.08,'square',.08);tone(1319,.3,'square',.08,.08)},
+ dice(){const clack=(t,v)=>{noise(.04,v,rand(2600,3600),t,'bandpass');tone(rand(1500,2300),.05,'triangle',v*.22,t);tone(rand(150,210),.07,'sine',v*.35,t)};
+  for(let k=0;k<14;k++)noise(.022,.55,rand(3500,5500),k*.045+rand(0,.018),'bandpass');
+  [[.7,.95],[.84,.62],[.94,.4],[1.01,.24],[1.06,.13]].forEach(([t,v])=>clack(t,v))}
 };
 function growl(){const c=ac();if(!c||A.muted)return {stop(){}};const t=c.currentTime;const o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=62;f.type='lowpass';f.frequency.value=380;lfo.frequency.value=22;lg.gain.value=.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+12);const amp=c.createGain();amp.gain.value=.5;lfo.connect(lg);lg.connect(amp.gain);o.connect(f);f.connect(amp);amp.connect(g);g.connect(A.master);o.start();lfo.start();return{stop(){try{g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(.0001,c.currentTime,.05);o.stop(c.currentTime+.3);lfo.stop(c.currentTime+.3)}catch(e){}}}}
 
@@ -826,7 +829,7 @@ let moving=false;
 async function roll(){if(moving)return;ac();const atSt=tiles[S.pos].st;
  if(S.pos>=tiles.length-1){runFinale();return}
  if(atSt!==null&&atSt<ST.length&&!S.done.includes(atSt)){runStation(atSt);return}
- moving=true;const die=$('#die');die.classList.add('rolling');let n=1;for(let i=0;i<10;i++){n=1+Math.floor(Math.random()*6);showDie(n);sfx.tap();await sleep(70)}die.classList.remove('rolling');showDie(n);sfx.coin();
+ moving=true;const die=$('#die');die.classList.add('rolling');sfx.dice();let n=1;for(let i=0;i<10;i++){n=1+Math.floor(Math.random()*6);showDie(n);await sleep(70)}die.classList.remove('rolling');showDie(n);shakeEl(die);
  toast(`You rolled a ${n}!`,1400);await sleep(500);
  for(let k=0;k<n;k++){if(S.pos>=tiles.length-1)break;await hopTo(S.pos+1);S.pos++;save();const st=tiles[S.pos].st;if(st!==null&&(st===ST.length||!S.done.includes(st))){if(k<n-1)toast('✨ The magic road pulls you in! ✨',1800);break}}
  refreshNodes();moving=false;const st=tiles[S.pos].st;
