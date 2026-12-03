@@ -530,15 +530,17 @@ G.gerald=(st,done)=>{
 };
 
 G.tortilla=(st,done)=>{
- st.innerHTML=`<div class="hud" style="position:static;margin-bottom:6px">ROUND <span id="tr">1</span>/3</div><div class="gtitle">Tap the moment the ring hits the tortilla</div><div id="tz" style="position:relative;width:100%;height:300px;display:flex;align-items:center;justify-content:center;touch-action:none"><div class="tortilla" id="tt"></div><div class="tring" id="ring"></div></div><div class="gtitle" id="tscore">&nbsp;</div>`;
- const zone=st.querySelector('#tz'),ring=st.querySelector('#ring'),tt=st.querySelector('#tt');let round=0,score=0,s=2.8,running=false,raf,start;
- function go(){round++;st.querySelector('#tr').textContent=round;s=2.8;running=true;start=performance.now();const dur=rand(1700,2300);
+ st.innerHTML=`<div class="hud" style="position:static;margin-bottom:6px">SLAPS <span id="tr">0</span> &nbsp;·&nbsp; MISSES <span id="tm">0</span>/10</div><div class="gtitle">Tap the moment the ring hits the tortilla</div><div id="tz" style="position:relative;width:100%;height:300px;display:flex;align-items:center;justify-content:center;touch-action:none"><div class="tortilla" id="tt"></div><div class="tring" id="ring"></div></div><div class="gtitle" id="tscore">&nbsp;</div>`;
+ const zone=st.querySelector('#tz'),ring=st.querySelector('#ring'),tt=st.querySelector('#tt');let round=0,score=0,slaps=0,miss=0,s=2.8,running=false,over=false,raf,start;
+ function go(){if(over)return;round++;s=2.8;running=true;start=performance.now();const dur=Math.max(420,2600*Math.pow(.93,round-1));
   const f=(t)=>{if(!running)return;s=2.8-(t-start)/dur*2.4;ring.style.transform=`scale(${s})`;if(s<=.35){running=false;judge(99)}else raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
- function judge(v){const d=Math.abs(v-1);let lab,pts;if(v===99){lab='WHIFF!';pts=0;sfx.lose()}else if(d<.12){lab='PERFECT SLAP!';pts=2}else if(d<.35){lab='SLAP!';pts=1}else{lab='WHIFF!';pts=0;sfx.lose()}
-  score+=pts;if(pts){sfx.slap();tt.classList.add('squash');setTimeout(()=>tt.classList.remove('squash'),140);const h=document.createElement('div');h.className='hand';h.textContent='🖐🏼';zone.appendChild(h);setTimeout(()=>h.remove(),500);burst(...centerOf(tt),pts*20,{colors:['#fbe7b5','#f0cf87','#fff','#7fe3cf']});shuffle(['oof','oop','ooh']).slice(0,pts).forEach((w,k)=>setTimeout(()=>{const o=document.createElement('div');o.className='oof';o.textContent=w;o.style.left=(k?rand(58,78):rand(4,24))+'%';o.style.top=rand(12,62)+'%';zone.appendChild(o);setTimeout(()=>o.remove(),1000)},k*160));shakeEl($('#panel'))}
+ function judge(v){const d=Math.abs(v-1);let lab,pts;if(v===99){lab='WHIFF!';pts=0}else if(d<.12){lab='PERFECT SLAP!';pts=2}else if(d<.35){lab='SLAP!';pts=1}else{lab='WHIFF!';pts=0}
+  if(!pts){miss++;sfx.lose()}else{slaps++;score+=pts}
+  if(pts){sfx.slap();tt.classList.add('squash');setTimeout(()=>tt.classList.remove('squash'),140);const h=document.createElement('div');h.className='hand';h.textContent='🖐🏼';zone.appendChild(h);setTimeout(()=>h.remove(),500);burst(...centerOf(tt),pts*20,{colors:['#fbe7b5','#f0cf87','#fff','#7fe3cf']});shuffle(['oof','oop','ooh']).slice(0,pts).forEach((w,k)=>setTimeout(()=>{const o=document.createElement('div');o.className='oof';o.textContent=w;o.style.left=(k?rand(58,78):rand(4,24))+'%';o.style.top=rand(12,62)+'%';zone.appendChild(o);setTimeout(()=>o.remove(),1000)},k*160));shakeEl($('#panel'))}
   const p=document.createElement('div');p.className='slaptext';p.textContent=lab;zone.appendChild(p);setTimeout(()=>p.remove(),800);
-  st.querySelector('#tscore').textContent='Slap score: '+score;
-  if(round<3)setTimeout(go,1000);else setTimeout(()=>done(score>=4?{title:'TORTILLA CHAMPION',line:`${score} out of 6 slap points. You're still the tortilla slap champ.`}:{title:'The tortilla wins this time',line:`${score} out of 6 slap points. We need a rematch in person.`}),1100)}
+  st.querySelector('#tr').textContent=slaps;st.querySelector('#tm').textContent=miss;st.querySelector('#tscore').textContent='Slap points: '+score;
+  if(miss>=10){over=true;ring.style.opacity=0;setTimeout(()=>done(slaps>=15?{title:'TORTILLA CHAMPION',line:`${slaps} slaps and ${score} slap points. You\'re still the tortilla slap champ.`}:{title:'The tortilla wins this time',line:`${slaps} slaps and ${score} slap points. We need a rematch in person.`}),1100);return}
+  setTimeout(go,Math.max(300,850*Math.pow(.95,round)))}
  zone.addEventListener('pointerdown',()=>{if(!running)return;running=false;cancelAnimationFrame(raf);judge(s)});
  setTimeout(go,400);
 };
