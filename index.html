@@ -400,15 +400,15 @@ const G={};
 
 G.cover=(st,done)=>{
  st.innerHTML=`<div class="door knock"><div class="knob"></div></div><div class="bub">Hi... is Matthew here? I really need to talk to him.</div><div class="who">Mona, at the front door</div><div class="opts"></div>`;
- const opts=shuffle([['His cat died.',1],['He moved to Antarctica.',0],['Matthew who?',0],["He's in witness protection.",0]]);
+ const opts=shuffle([['His cat is sick.',1],['He moved to Antarctica.',0],['Matthew who?',0],["He's in witness protection.",0]]);
  const box=st.querySelector('.opts');let tb;
  const end=once((r)=>{tb.stop();st.querySelector('.door').classList.remove('knock');done(r)});
  opts.forEach(([t,ok])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{
    box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
    if(ok){b.classList.add('right');sfx.win();burst(...centerOf(b),50);setTimeout(()=>end({title:'LEGENDARY.',line:'Zero context. Full commitment. Exactly what the real Sis said.'}),700)}
-   else{b.classList.add('wrong');sfx.lose();setTimeout(()=>end({title:'Respectable...',line:'...but the real Sis went with "his cat died." With zero information. Iconic.'}),700)}
+   else{b.classList.add('wrong');sfx.lose();setTimeout(()=>end({title:'Respectable...',line:'...but the real Sis went with "his cat is sick." With zero information. Iconic.'}),700)}
  };box.appendChild(b)});
- tb=timerBar(st,20000,()=>end({title:'Mona is still standing there...',line:'The real Sis didn\'t even hesitate: "his cat died."'}));
+ tb=timerBar(st,20000,()=>end({title:'Mona is still standing there...',line:'The real Sis didn\'t even hesitate: "his cat is sick."'}));
 };
 
 G.gerald=(st,done)=>{
@@ -549,7 +549,7 @@ G.right=(st,done)=>{
  const R=[['A friend calls at 2 AM, heart in pieces.','The call that lasts till sunrise',['Let it go to voicemail','A thumbs up 👍']],
   ['Someone needs the truth, not a pretty lie.','Honesty, served with love',['Change the subject','Tell them what they want to hear']],
   ['Someone is stuck on a problem they can\'t untangle.','A deep dive, the facts, and a plan',['"Good luck with that"','"Sounds like a you problem"']],
-  ['Your brother needs a cover story. Right now.','A dead cat that never existed',['Awkward silence','The actual truth (sorry, Matthew)']]];
+  ['Your brother needs a cover story. Right now.','A sick cat that never existed',['Awkward silence','The actual truth (sorry, Matthew)']]];
  let r=0,score=0;
  function round(){if(r>=R.length){done({title:`${score}/4: JUST THE RIGHT THING`,line:'Somehow you always have exactly what someone needs. Today, it\'s your turn to receive.'});return}
   const [q,a,w]=R[r];st.innerHTML=`<div class="hud" style="position:static">${r+1} / 4</div><div class="prob">${q}</div><div class="opts"></div>`;const box=st.querySelector('.opts');let tb;
@@ -590,7 +590,7 @@ G.gifts=(st,done)=>{
 
 /* ===== STATIONS ===== */
 const ST=[
- {n:'Cover Story Cove',land:'Land of Ride-or-Die',ic:'🚪',ins:'COVER FOR HIM!',g:'cover',mt:'The Cover Story',m:'When Vicente\'s cousin Mona showed up at the house asking about me, you had no idea what was going on. Zero context. And without missing a beat, you looked her right in the eye and told her my cat died. No briefing. No plan. Just pure ride-or-die instinct. That\'s my sister.'},
+ {n:'Cover Story Cove',land:'Land of Ride-or-Die',ic:'🚪',ins:'COVER FOR HIM!',g:'cover',mt:'The Cover Story',m:'When Vicente\'s cousin Mona showed up at the house asking about me, you had no idea what was going on. Zero context. And without missing a beat, you looked her right in the eye and told her my cat was sick. No briefing. No plan. Somehow you just knew, and I ain\'t shit for that, but that\'s my sister!'},
  {n:'Gerald\'s Growling Grotto',land:'The Read-the-Room Wilds',ic:'🐈',ins:'READ THE ROOM!',g:'gerald',mt:'Gerald\'s Warning',m:'You came up to visit me in Montebello and met Chloe\'s cat, Gerald. His fat ass started making that low, rumbling, long drawn out "meow" that was NOT a meow. That was a war cry. And you, sweet as ever: "awwww, hi kitty." Me: "He\'s about to attack you." Your heart sees the good in everyone. Even Gerald.'},
  {n:'Tortilla Slap Arena',land:'Arena of Legends',ic:'🫓',ins:'SLAP IT!',g:'tortilla',mt:'The Tortilla Slap Game',m:'The tortilla slap game. That\'s it. That\'s the memory. No further explanation will be provided. Some things are just ours, and this one still makes me laugh out loud.'},
  {n:'The Craving Carousel',land:'Boardwalk of Binges',ic:'🎰',ins:'SPIN!',g:'slots',mt:'Your Current Obsession',m:'You\'ve always done this. You go ALL in on one food or drink, have it every single day like your life depends on it, and then one day you\'ve had your fix and it\'s just... over. Done. Never again. Never change. Whatever you\'re on right now, I hope you get your fill today.'},
