@@ -539,10 +539,10 @@ G.scratch=(st,done)=>{
 };
 
 G.toast=(st,done)=>{
- const lines=['To all-nighters.','To empty bottles and full hearts.','To the realest conversations of my life.'];
+ const lines=['To all nighters.','To empty bottles and full hearts.','To the realest conversations of my life.'];
  st.innerHTML=`<div class="gtitle">Tap the glasses</div><div class="glasses" id="gl"><div class="glass l">🍷</div><div class="glass r">🍷</div></div><div class="toasts" id="ts"></div>`;
  const gl=st.querySelector('#gl'),ts=st.querySelector('#ts');let k=0,busy=false;
- gl.addEventListener('pointerdown',async()=>{if(busy||k>=3)return;busy=true;gl.classList.add('clink');await sleep(230);sfx.clink();burst(...centerOf(gl),30,{colors:['#f4d58d','#fff','#ffd1e3'],speed:6});const d=document.createElement('div');d.textContent=lines[k];ts.appendChild(d);k++;await sleep(450);gl.classList.remove('clink');busy=false;if(k===3){await sleep(1200);done({title:'CHEERS TO US 🥂',line:'Every all-nighter. Every bottle. Every 3 AM heart-to-heart.'})}});
+ gl.addEventListener('pointerdown',async()=>{if(busy||k>=3)return;busy=true;gl.classList.add('clink');await sleep(230);sfx.clink();burst(...centerOf(gl),30,{colors:['#f4d58d','#fff','#ffd1e3'],speed:6});const d=document.createElement('div');d.textContent=lines[k];ts.appendChild(d);k++;await sleep(450);gl.classList.remove('clink');busy=false;if(k===3){await sleep(1200);done({title:'CHEERS TO US 🥂',line:'Every all nighter. Every bottle. Every 3 AM heart to heart.'})}});
 };
 
 G.right=(st,done)=>{
@@ -561,7 +561,7 @@ G.right=(st,done)=>{
 
 G.pack=(st,done)=>{
  const good=[['🎙️','Your voice'],['🎨','Your art'],['💗','Your open heart'],['🔍','Your curiosity'],['📖','Your stories'],['🎶','Your songs']];
- const bad=[['🧳','Old baggage'],['🏚️','That house'],['🙈','People who never really saw you'],['☁️','Self-doubt']];
+ const bad=[['🧳','Old baggage'],['🏚️','That house'],['🙈','People who never really saw you'],['☁️','Self doubt']];
  const deck=shuffle([...good.map(g=>[...g,1]),...bad.map(b=>[...b,0])]);let i=0,score=0;
  st.innerHTML=`<div class="gtitle">What are you taking into the next chapter?</div><div id="cw" style="position:relative;width:100%;height:280px"></div><div class="row2"><button class="btn ghost" id="lv">🗑️ Leave it</button><button class="btn" id="pk">📦 Pack it</button></div><div class="box3" id="b3">&nbsp;</div>`;
  const cw=st.querySelector('#cw'),b3=st.querySelector('#b3');let card,busy=false;
@@ -590,8 +590,8 @@ G.gifts=(st,done)=>{
 
 /* ===== STATIONS ===== */
 const ST=[
- {n:'Cover Story Cove',land:'Land of Ride-or-Die',ic:'🚪',ins:'COVER FOR HIM!',g:'cover',mt:'The Cover Story',m:'When Vicente\'s cousin Mona showed up at the house asking about me, you told her my cat was sick without even knowing what was happening. Somehow you just automatically covered for me, and I ain\'t shit for that (I honestly did not expect her to pop up like that 😭) but that\'s what a sister does!!'},
- {n:'Gerald\'s Growling Grotto',land:'The Read-the-Room Wilds',ic:'🐈',ins:'READ THE ROOM!',g:'gerald',mt:'Gerald\'s Warning',m:'You came up to visit me in Montebello and met Chloe\'s cat, Gerald. His fat ass started making that low, rumbling, long drawn out "meow" that was NOT a meow. That was a war cry. And you, sweet as ever: "awwww, hi kitty." Me: "He\'s about to attack you." Your heart sees the good in everyone. Even Gerald.'},
+ {n:'Cover Story Cove',land:'Land of Ride or Die',ic:'🚪',ins:'COVER FOR HIM!',g:'cover',mt:'The Cover Story',m:'When Vicente\'s cousin Mona showed up at the house asking about me, you told her my cat was sick without even knowing what was happening. Somehow you just automatically covered for me, and I ain\'t shit for that (I honestly did not expect her to pop up like that 😭) but that\'s what a sister does!!'},
+ {n:'Gerald\'s Growling Grotto',land:'The Read the Room Wilds',ic:'🐈',ins:'READ THE ROOM!',g:'gerald',mt:'Gerald\'s Warning',m:'You came up to visit me in Montebello and met Chloe\'s cat, Gerald. His fat ass started making that low, rumbling, long drawn out "meow" that was NOT a meow. That was a war cry. And you, sweet as ever: "awwww, hi kitty." Me: "He\'s about to attack you." Your heart sees the good in everyone. Even Gerald.'},
  {n:'Tortilla Slap Arena',land:'Arena of Legends',ic:'🫓',ins:'SLAP IT!',g:'tortilla',mt:'The Tortilla Slap Game',m:'The tortilla slap game. That\'s it. That\'s the memory. No further explanation will be provided. Some things are just ours, and this one still makes me laugh out loud.'},
  {n:'The Craving Carousel',land:'Boardwalk of Binges',ic:'🎰',ins:'SPIN!',g:'slots',mt:'Your Current Obsession',m:'You\'ve always done this. You go ALL in on one food or drink, have it every single day like your life depends on it, and then one day you\'ve had your fix and it\'s just... over. Done. Never again. Never change. Whatever you\'re on right now, I hope you get your fill today.'},
  {n:'Oceanside Pizza Palace',land:'Realm of Bad Decisions',ic:'🍕',ins:'CATCH THE PIZZA!',g:'pizza',mt:'The Oceanside Incident',m:'That night at your house in Oceanside, I got way too drunk, ate pizza like a raccoon, gave a passionate speech about Sharpay from the Disney Channel and her rocks, then tried to attack John and fell flat on my face. And you still let me come back. That\'s love.'},
@@ -600,7 +600,7 @@ const ST=[
  {n:'The Window of Truth',land:'Street of Hard Truths',ic:'🪟',ins:'SLAM THE WINDOWS!',g:'windows',mt:'The Window',m:'"hey..... you\'re gay." From the window. Iconic. And timeless!'},
  {n:'The Lost Footage Vault',land:'Archives of the Lost',ic:'🎞️',ins:'SCRATCH!',g:'scratch',mt:'The Lost Footage',m:'You put on that hazmat suit and looked exactly like an Oompa Loompa, so obviously we had to make a whole video. I can\'t find it anywhere and I wish I could. If it ever turns up, we\'re watching it on Oompa Loop.'},
  {n:'Midnight Wine Lounge',land:'Valley of 3 AM Talks',ic:'🍷',ins:'CLINK!',g:'toast',mt:'All Night Long',m:'Remember when we\'d smoke entire packs of cigarettes and drink bottles of wine all night long like a couple of crackheads? Absolutely unhinged. Also some of the best, realest conversations of my life.'},
- {n:'Wishing Well of Just-Right Things',land:'Fountain of Just-Right',ic:'⛲',ins:'GIVE THEM WHAT THEY NEED!',g:'right',mt:'Just the Right Thing',m:'You have this way of showing up with exactly what someone needs. The answer. The facts. The honest truth. The plan. The late-night talk. The people who have you in their corner are lucky. I know I am.'},
+ {n:'Wishing Well of Just Right Things',land:'Fountain of Just Right',ic:'⛲',ins:'GIVE THEM WHAT THEY NEED!',g:'right',mt:'Just the Right Thing',m:'You have this way of showing up with exactly what someone needs. The answer. The facts. The honest truth. The plan. The late night talk. The people who have you in their corner are lucky. I know I am.'},
  {n:'Moving Day Mountains',land:'The Long Road Forward',ic:'📦',ins:'PACK IT OR LEAVE IT!',g:'pack',mt:'Moving Day',m:'I helped you pack your things and finally leave that house in Oceanside. I helped you move out of Spring Valley. Every box, every trip, I\'d do it all again. Wherever life takes you next, I\'ll be right there carrying boxes.'},
  {n:'The Hall of Gifts',land:'Hall of Who You Are',ic:'🎁',ins:'UNWRAP!',g:'gifts',mt:'What I Admire Most',m:'I\'ve seen your highs and I\'ve seen your lows. And just when I think I\'ve seen you at your best, you surprise me all over again. There\'s one last stop. Go on, the palace is waiting.'}
 ];
