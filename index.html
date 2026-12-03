@@ -295,7 +295,7 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 <!-- BOARD -->
 <section id="board" class="hidden">
   <div id="boardHead">
-    <h1 class="script glitter">Sea Glass Land</h1>
+    <h1 class="script glitter">Her Majesty Land</h1>
     <p>a birthday board game for Sis</p>
   </div>
   <svg id="map"></svg>
@@ -631,6 +631,8 @@ function buildBoard(){const svg=$('#map');svg.innerHTML='';const N=ST.length;con
  <radialGradient id="gDone" cx="40%" cy="35%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f4d58d"/><stop offset="1" stop-color="#c9a24a"/></radialGradient>
  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f4d58d"/><stop offset="1" stop-color="#c9a24a"/></linearGradient>
  <linearGradient id="gCastle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fffa"/><stop offset="1" stop-color="#7fe3cf"/></linearGradient>
+ <radialGradient id="gGem" cx="38%" cy="32%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c4f5ea"/><stop offset=".75" stop-color="#3fd0c0"/><stop offset="1" stop-color="#0b5e58"/></radialGradient>
+ <clipPath id="tkClip"><circle r="20"/></clipPath>
  <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <filter id="sh"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter>`;
  // waypoints: start (bottom), stations, castle (top)
@@ -687,7 +689,25 @@ function buildBoard(){const svg=$('#map');svg.innerHTML='';const N=ST.length;con
   const no=mk('text',{class:'lbl',x:right?54:-54,y:two?-36:-26,'text-anchor':right?'start':'end','font-size':12,'letter-spacing':2,fill:'#f4d58d','font-family':'Bungee'},g);no.textContent='STOP '+(i+1);
   g.onclick=()=>{if(S.done.includes(i))runStation(i,true);else if(tiles[S.pos].st===i)runStation(i);else toast('Roll the die to get here ✨')}});
  // token
- token=mk('g',{id:'token'},svg);token.innerHTML=`<ellipse cx="0" cy="22" rx="16" ry="5" fill="rgba(0,0,0,.3)"/><g class="tk"><circle r="20" fill="url(#gDone)" stroke="#fff" stroke-width="3" filter="url(#glow)"/><text y="11" text-anchor="middle" font-size="30" fill="#0b5e58" style="font-family:'Great Vibes'">S</text><path d="M-12,-18 L-12,-30 L-6,-24 L0,-34 L6,-24 L12,-30 L12,-18Z" fill="url(#gGold)" stroke="#fff" stroke-width="1.5"/></g>`;
+ token=mk('g',{id:'token'},svg);
+ let dia='';for(let k=0;k<14;k++){const a=k/14*Math.PI*2,x=(23*Math.cos(a)).toFixed(1),y=(23*Math.sin(a)).toFixed(1);dia+=`<path d="M0,-3.6 L2.6,0 L0,3.6 L-2.6,0Z" transform="translate(${x},${y}) rotate(${(a*180/Math.PI+90).toFixed(0)})" fill="#fff" stroke="#7fe3cf" stroke-width=".8"/>`}
+ const gl=(x,y,r,d)=>`<path class="twinkle" style="animation-delay:${d}s;animation-duration:1.6s" d="M${x},${y-r} Q${x},${y} ${x+r},${y} Q${x},${y} ${x},${y+r} Q${x},${y} ${x-r},${y} Q${x},${y} ${x},${y-r}Z" fill="#fff"/>`;
+ token.innerHTML=`<ellipse cx="0" cy="34" rx="20" ry="5" fill="rgba(0,0,0,.3)"/><g class="tk" transform="scale(1.2)">
+ <circle r="30" fill="rgba(127,227,207,.3)" filter="url(#glow)"><animate attributeName="r" values="27;33;27" dur="2.4s" repeatCount="indefinite"/></circle>
+ <circle r="23" fill="url(#gGold)"/>
+ <circle r="20" fill="url(#gGem)"/>
+ <g clip-path="url(#tkClip)"><g transform="rotate(25)"><rect x="-40" y="-30" width="9" height="60" fill="rgba(255,255,255,.65)"><animate attributeName="x" values="-40;-40;34" keyTimes="0;.45;1" dur="2.6s" repeatCount="indefinite"/></rect></g></g>
+ ${dia}
+ <text y="10" text-anchor="middle" font-size="31" fill="url(#gGold)" stroke="#0b5e58" stroke-width=".9" style="font-family:'Great Vibes'">A</text>
+ <g transform="translate(0,-26)">
+  <path d="M-16,4 L-18,-14 L-9,-6 L0,-20 L9,-6 L18,-14 L16,4Z" fill="url(#gGold)" stroke="#fff" stroke-width="1.3"/>
+  <rect x="-16" y="1" width="32" height="5" rx="2" fill="url(#gGold)" stroke="#fff" stroke-width="1"/>
+  <circle cx="-18" cy="-14" r="2.4" fill="#fff"/><circle cx="0" cy="-20" r="2.8" fill="#fff"/><circle cx="18" cy="-14" r="2.4" fill="#fff"/>
+  <path d="M0,-9 L3,-5 L0,-1 L-3,-5Z" fill="#7fe3cf" stroke="#fff" stroke-width=".6"/>
+  <circle cx="-8" cy="3.5" r="1.8" fill="#ff8fb8"/><circle cx="0" cy="3.5" r="1.8" fill="#fff"/><circle cx="8" cy="3.5" r="1.8" fill="#3fd0c0"/>
+ </g>
+ ${gl(-26,-30,4,0)}${gl(27,-12,3.5,.5)}${gl(22,22,3,1)}${gl(-25,16,3,1.3)}
+ </g>`;
  placeToken(S.pos);refreshNodes()}
 function placeToken(ti,hop=0){const p=pathEl.getPointAtLength(tiles[ti].l);token.setAttribute('transform',`translate(${p.x},${p.y-hop})`)}
 function tokenScreenY(){const r=token.getBoundingClientRect();return r.top+r.height/2}
@@ -709,7 +729,8 @@ async function roll(){if(moving)return;ac();const atSt=tiles[S.pos].st;
  for(let k=0;k<n;k++){if(S.pos>=tiles.length-1)break;await hopTo(S.pos+1);S.pos++;save();const st=tiles[S.pos].st;if(st!==null&&(st===ST.length||!S.done.includes(st))){if(k<n-1)toast('✨ The magic road pulls you in! ✨',1800);break}}
  refreshNodes();moving=false;const st=tiles[S.pos].st;
  if(st===ST.length){await sleep(500);runFinale()}else if(st!==null&&!S.done.includes(st)){await sleep(600);runStation(st)}}
-function hopTo(ti){return new Promise(res=>{const a=tiles[S.pos].l,b=tiles[ti].l,t0=performance.now(),dur=260;sfx.pop();const f=t=>{const k=Math.min(1,(t-t0)/dur);const l=a+(b-a)*k;const p=pathEl.getPointAtLength(l);token.setAttribute('transform',`translate(${p.x},${p.y-Math.sin(k*Math.PI)*22})`);if(k<1)requestAnimationFrame(f);else{scrollToToken();res()}};requestAnimationFrame(f)})}
+function trail(){const r=token.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.6;for(let j=0;j<3;j++)parts.push({x:cx+rand(-14,14),y:cy+rand(-10,14),vx:rand(-.6,.6),vy:rand(-.8,.4),g:-.01,drag:.97,r:rand(1.5,3.6),c:pick(['#fff','#fff','#f4d58d','#7fe3cf','#c4f5ea','#ffd1e3']),life:rand(40,80),rot:rand(0,6),vr:rand(-.1,.1),type:'star'})}
+function hopTo(ti){return new Promise(res=>{const a=tiles[S.pos].l,b=tiles[ti].l,t0=performance.now(),dur=260;sfx.pop();const f=t=>{const k=Math.min(1,(t-t0)/dur);const l=a+(b-a)*k;const p=pathEl.getPointAtLength(l);token.setAttribute('transform',`translate(${p.x},${p.y-Math.sin(k*Math.PI)*22})`);trail();if(k<1)requestAnimationFrame(f);else{scrollToToken();res()}};requestAnimationFrame(f)})}
 $('#rollBtn').onclick=roll;$('#die').onclick=roll;
 function openBoard(){$('#board').classList.remove('hidden');$('#dock').classList.remove('hidden');if(!tiles.length)buildBoard();refreshNodes();requestAnimationFrame(()=>scrollToToken(false));if(!S.done.length&&S.pos===0)setTimeout(()=>toast('Tap Roll to start your journey ✨',3000),600)}
 
