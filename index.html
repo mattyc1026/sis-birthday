@@ -348,7 +348,7 @@ const sfx={
  snore(){noise(1.1,.35,260,0,'lowpass')},
  coin(){tone(988,.08,'square',.08);tone(1319,.3,'square',.08,.08)}
 };
-function growl(){const c=ac();if(!c||A.muted)return {stop(){}};const t=c.currentTime;const o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=62;f.type='lowpass';f.frequency.value=380;lfo.frequency.value=22;lg.gain.value=.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+4.5);const amp=c.createGain();amp.gain.value=.5;lfo.connect(lg);lg.connect(amp.gain);o.connect(f);f.connect(amp);amp.connect(g);g.connect(A.master);o.start();lfo.start();return{stop(){try{g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(.0001,c.currentTime,.05);o.stop(c.currentTime+.3);lfo.stop(c.currentTime+.3)}catch(e){}}}}
+function growl(){const c=ac();if(!c||A.muted)return {stop(){}};const t=c.currentTime;const o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=62;f.type='lowpass';f.frequency.value=380;lfo.frequency.value=22;lg.gain.value=.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+12);const amp=c.createGain();amp.gain.value=.5;lfo.connect(lg);lg.connect(amp.gain);o.connect(f);f.connect(amp);amp.connect(g);g.connect(A.master);o.start();lfo.start();return{stop(){try{g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(.0001,c.currentTime,.05);o.stop(c.currentTime+.3);lfo.stop(c.currentTime+.3)}catch(e){}}}}
 
 /* neo-soul loop */
 const midi=n=>440*Math.pow(2,(n-69)/12);
@@ -404,7 +404,7 @@ G.cover=(st,done)=>{
    if(ok){b.classList.add('right');sfx.win();burst(...centerOf(b),50);setTimeout(()=>end({title:'LEGENDARY.',line:'Zero context. Full commitment. Exactly what the real Sis said.'}),700)}
    else{b.classList.add('wrong');sfx.lose();setTimeout(()=>end({title:'Respectable...',line:'...but the real Sis went with "his cat died." With zero information. Iconic.'}),700)}
  };box.appendChild(b)});
- tb=timerBar(st,8000,()=>end({title:'Mona is still standing there...',line:'The real Sis didn\'t even hesitate: "his cat died."'}));
+ tb=timerBar(st,20000,()=>end({title:'Mona is still standing there...',line:'The real Sis didn\'t even hesitate: "his cat died."'}));
 };
 
 G.gerald=(st,done)=>{
@@ -429,20 +429,20 @@ G.gerald=(st,done)=>{
  <div class="rumble">mrrrrr</div>
  <div class="opts"><button class="opt" data-a="aww">Awwww, hi kitty 🥰</button><button class="opt" data-a="back">Back away slowly 😬</button></div>`;
  const cat=st.querySelector('.cat'),rum=st.querySelector('.rumble'),brow=st.querySelector('.brow');let g=growl(),k=0;
- const iv=setInterval(()=>{k++;rum.textContent='mrrr'+'R'.repeat(k*2)+'rrr';rum.style.fontSize=(16+k*2.4)+'px';if(k>5){cat.classList.add('mad');brow.setAttribute('opacity',1);cat.querySelectorAll('.pup').forEach(p=>p.setAttribute('rx',1.4))}shakeEl(rum)},420);
+ const iv=setInterval(()=>{k++;rum.textContent='mrrr'+'R'.repeat(k*2)+'rrr';rum.style.fontSize=(16+k*2.4)+'px';if(k>5){cat.classList.add('mad');brow.setAttribute('opacity',1);cat.querySelectorAll('.pup').forEach(p=>p.setAttribute('rx',1.4))}shakeEl(rum)},1000);
  let tb;
  const attack=(title)=>{const cl=st.querySelector('.claws');cl.innerHTML='<i style="left:30%"></i><i style="left:46%;animation-delay:.05s"></i><i style="left:62%;animation-delay:.1s"></i>';sfx.hiss();shakeEl($('#panel'));setTimeout(()=>done({title,line:'Matthew did try to warn you: "He\'s about to attack you."'}),1100)};
  const end=once(a=>{tb.stop();clearInterval(iv);g.stop();st.querySelectorAll('.opt').forEach(b=>b.disabled=true);
   if(a==='back'){sfx.win();burst(...centerOf(cat),40);done({title:'You survived Gerald!',line:'Past you did NOT read the room. Present you? A legend.'})}
   else attack(a==='aww'?'Gerald has chosen violence.':'Too slow. Gerald attacks.')});
  st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>end(b.dataset.a));
- tb=timerBar(st,5500,()=>end('timeout'));
+ tb=timerBar(st,15000,()=>end('timeout'));
 };
 
 G.tortilla=(st,done)=>{
  st.innerHTML=`<div class="hud" style="position:static;margin-bottom:6px">ROUND <span id="tr">1</span>/3</div><div class="gtitle">Tap the moment the ring hits the tortilla</div><div id="tz" style="position:relative;width:100%;height:300px;display:flex;align-items:center;justify-content:center;touch-action:none"><div class="tortilla" id="tt"></div><div class="tring" id="ring"></div></div><div class="gtitle" id="tscore">&nbsp;</div>`;
  const zone=st.querySelector('#tz'),ring=st.querySelector('#ring'),tt=st.querySelector('#tt');let round=0,score=0,s=2.8,running=false,raf,start;
- function go(){round++;st.querySelector('#tr').textContent=round;s=2.8;running=true;start=performance.now();const dur=rand(900,1300);
+ function go(){round++;st.querySelector('#tr').textContent=round;s=2.8;running=true;start=performance.now();const dur=rand(1700,2300);
   const f=(t)=>{if(!running)return;s=2.8-(t-start)/dur*2.4;ring.style.transform=`scale(${s})`;if(s<=.35){running=false;judge(99)}else raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
  function judge(v){const d=Math.abs(v-1);let lab,pts;if(v===99){lab='WHIFF!';pts=0;sfx.lose()}else if(d<.12){lab='PERFECT SLAP!';pts=2}else if(d<.35){lab='SLAP!';pts=1}else{lab='WHIFF!';pts=0;sfx.lose()}
   score+=pts;if(pts){sfx.slap();tt.classList.add('squash');setTimeout(()=>tt.classList.remove('squash'),140);const h=document.createElement('div');h.className='hand';h.textContent='🖐️';zone.appendChild(h);setTimeout(()=>h.remove(),500);burst(...centerOf(tt),pts*20,{colors:['#fbe7b5','#f0cf87','#fff','#7fe3cf']});shakeEl($('#panel'))}
@@ -471,13 +471,13 @@ G.pizza=(st,done)=>{
  const mv=e=>{const r=f.getBoundingClientRect();px=Math.max(24,Math.min(fw-24,e.clientX-r.left));pl.style.left=px+'px'};
  f.addEventListener('pointermove',mv);f.addEventListener('pointerdown',mv);
  function frame(t){if(!running)return;const dt=Math.min(40,t-(last||t));last=t;spawnT-=dt;const el=(t-t0)/1000;
-  if(spawnT<=0){spawnT=rand(380,620)-el*12;const rock=Math.random()<.3;const d=document.createElement('div');d.className='faller';d.textContent=rock?'💎':'🍕';f.appendChild(d);items.push({d,x:rand(20,fw-20),y:-40,v:rand(2.4,3.6)+el*.18,rock})}
+  if(spawnT<=0){spawnT=rand(380,620)-el*12;const rock=Math.random()<.3;const d=document.createElement('div');d.className='faller';d.textContent=rock?'💎':'🍕';f.appendChild(d);items.push({d,x:rand(20,fw-20),y:-40,v:rand(1.8,2.8)+el*.1,rock})}
   for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt/16;it.d.style.transform=`translate(${it.x-19}px,${it.y}px)`;
    if(it.y>fh-80&&it.y<fh-20&&Math.abs(it.x-px)<40){it.d.remove();items.splice(i,1);if(it.rock){score=Math.max(0,score-1);sfx.thud();shakeEl(f);pl.textContent='😵'}else{score++;sfx.pop();pl.textContent='😋';burst(...centerOf(pl),10,{colors:['#f4d58d','#ff8fb8','#fff']})}st.querySelector('#ps').textContent=score;continue}
    if(it.y>fh){it.d.remove();items.splice(i,1)}}
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
- timerBar(st,13000,async()=>{running=false;items.forEach(i=>i.d.remove());pl.textContent='🥴';await sleep(600);pl.classList.add('plant');sfx.thud();shakeEl(f);await sleep(900);done({title:`${score} SLICES OF SLOPPY PIZZA`,line:'...and then I tried to fight John and fell flat on my face.'})});
+ timerBar(st,20000,async()=>{running=false;items.forEach(i=>i.d.remove());pl.textContent='🥴';await sleep(600);pl.classList.add('plant');sfx.thud();shakeEl(f);await sleep(900);done({title:`${score} SLICES OF SLOPPY PIZZA`,line:'...and then I tried to fight John and fell flat on my face.'})});
 };
 
 G.haunt=(st,done)=>{
@@ -495,7 +495,7 @@ G.haunt=(st,done)=>{
  sfx.snore();const sn=setInterval(sfx.snore,2200);
  const go=once(async()=>{clearInterval(sn);const s=document.createElement('div');s.className='scare';s.textContent='#@!%&$*!!!';document.body.appendChild(s);flash();sfx.scream();if(navigator.vibrate)navigator.vibrate([200,60,200]);await sleep(1500);s.remove();done({title:'BASED ON A TRUE STORY',line:'Scarier than every horror movie you\'ve ever watched. And I was asleep for it.'})});
  st.querySelector('#sleeper').addEventListener('pointerdown',e=>{e.stopPropagation();go()});
- setTimeout(go,11000);
+ setTimeout(go,30000);
 };
 
 G.facetime=(st,done)=>{
@@ -508,7 +508,7 @@ G.facetime=(st,done)=>{
   d.onclick=()=>{if(d.classList.contains('open'))return;d.classList.add('open');d.innerHTML=`${em}<small>${lab}</small>`;if(isT){sfx.win();burst(...centerOf(d),60);setTimeout(()=>end({title:'FOUND HER!',line:'She was upstairs the whole time... so who was I talking to??'}),900)}else{sfx.tap()}};fl.appendChild(d)}
  fl.insertAdjacentHTML('beforeend','<div class="floorlbl">Downstairs</div>');
  for(let i=0;i<3;i++){const d=document.createElement('div');if(i===1){d.className='rm me';d.innerHTML='🗣️<small>Matthew, talking to... ?</small>'}else{d.className='rm';d.textContent='🚪';const [em,lab]=fill[k++];d.onclick=()=>{if(d.classList.contains('open'))return;d.classList.add('open');d.innerHTML=`${em}<small>${lab}</small>`;sfx.tap()}}fl.appendChild(d)}
- tb=timerBar(st,10000,()=>end({title:'Time\'s up!',line:'She was upstairs. I was downstairs. Talking to myself. Fully committed.'}));
+ tb=timerBar(st,25000,()=>end({title:'Time\'s up!',line:'She was upstairs. I was downstairs. Talking to myself. Fully committed.'}));
 };
 
 G.windows=(st,done)=>{
@@ -516,9 +516,9 @@ G.windows=(st,done)=>{
  const wl=st.querySelector('#wl');const ws=[];let score=0,running=true;
  for(let i=0;i<6;i++){const w=document.createElement('div');w.className='win';w.innerHTML='<div class="face">😏</div><div class="sh l"></div><div class="sh r"></div>';
   w.addEventListener('pointerdown',()=>{if(!running||!w.classList.contains('open'))return;w.classList.remove('open');clearTimeout(w._t);w.querySelector('.gaybub')?.remove();score++;st.querySelector('#ws').textContent=score;sfx.thud();burst(...centerOf(w),12)});wl.appendChild(w);ws.push(w)}
- function popOne(){if(!running)return;const closed=ws.filter(w=>!w.classList.contains('open'));if(closed.length){const w=pick(closed);w.classList.add('open');if(Math.random()<.6){const b=document.createElement('div');b.className='gaybub';b.textContent='hey..... you\'re gay';w.appendChild(b)}sfx.pop();w._t=setTimeout(()=>{w.classList.remove('open');w.querySelector('.gaybub')?.remove()},1150)}setTimeout(popOne,rand(450,800))}
+ function popOne(){if(!running)return;const closed=ws.filter(w=>!w.classList.contains('open'));if(closed.length){const w=pick(closed);w.classList.add('open');if(Math.random()<.6){const b=document.createElement('div');b.className='gaybub';b.textContent='hey..... you\'re gay';w.appendChild(b)}sfx.pop();w._t=setTimeout(()=>{w.classList.remove('open');w.querySelector('.gaybub')?.remove()},1900)}setTimeout(popOne,rand(650,1000))}
  popOne();
- timerBar(st,11000,async()=>{running=false;ws.forEach(w=>{clearTimeout(w._t);w.classList.remove('open');w.querySelector('.gaybub')?.remove()});await sleep(900);const w=ws[1];w.classList.add('open');const b=document.createElement('div');b.className='gaybub';b.style.fontSize='13px';b.textContent='hey..... you\'re gay';w.appendChild(b);sfx.chime();await sleep(2200);done({title:`${score} WINDOWS SLAMMED`,line:'But you can never truly close the window. "hey..... you\'re gay."'})});
+ timerBar(st,18000,async()=>{running=false;ws.forEach(w=>{clearTimeout(w._t);w.classList.remove('open');w.querySelector('.gaybub')?.remove()});await sleep(900);const w=ws[1];w.classList.add('open');const b=document.createElement('div');b.className='gaybub';b.style.fontSize='13px';b.textContent='hey..... you\'re gay';w.appendChild(b);sfx.chime();await sleep(2200);done({title:`${score} WINDOWS SLAMMED`,line:'But you can never truly close the window. "hey..... you\'re gay."'})});
 };
 
 G.scratch=(st,done)=>{
@@ -551,7 +551,7 @@ G.right=(st,done)=>{
   const [q,a,w]=R[r];st.innerHTML=`<div class="hud" style="position:static">${r+1} / 4</div><div class="prob">${q}</div><div class="opts"></div>`;const box=st.querySelector('.opts');let tb;
   const fin=once(ok=>{tb.stop();box.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.ok)b.classList.add('right')});if(ok){score++;sfx.win()}else sfx.lose();r++;setTimeout(round,1000)});
   shuffle([[a,1],...w.map(x=>[x,0])]).forEach(([t,ok])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;if(ok)b.dataset.ok=1;b.onclick=()=>{if(ok)burst(...centerOf(b),30);else b.classList.add('wrong');fin(ok)};box.appendChild(b)});
-  tb=timerBar(st,7000,()=>fin(false))}
+  tb=timerBar(st,20000,()=>fin(false))}
  round();
 };
 
