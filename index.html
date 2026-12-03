@@ -171,6 +171,7 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 .bulbs i:nth-child(even){animation-delay:.5s;background:var(--sea);box-shadow:0 0 10px var(--sea)}
 .field{position:relative;width:100%;height:380px;border-radius:20px;overflow:hidden;background:linear-gradient(#0a3d44,#126b6b);box-shadow:inset 0 0 0 1px rgba(244,213,141,.4);touch-action:none}
 .faller{position:absolute;font-size:38px;line-height:1;pointer-events:none}
+.faller.rock{font-size:46px;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px #7fe3cf);animation:tw 1s ease-in-out infinite}
 .player{position:absolute;bottom:10px;font-size:54px;line-height:1;transform:translateX(-50%);pointer-events:none;transition:transform .6s}
 .player.plant{transform:translateX(-50%) rotate(100deg) translateY(-10px)}
 .hud{position:absolute;top:10px;left:12px;font-family:Bungee;font-size:18px;color:var(--gold);z-index:3}
@@ -471,13 +472,13 @@ G.pizza=(st,done)=>{
  const mv=e=>{const r=f.getBoundingClientRect();px=Math.max(24,Math.min(fw-24,e.clientX-r.left));pl.style.left=px+'px'};
  f.addEventListener('pointermove',mv);f.addEventListener('pointerdown',mv);
  function frame(t){if(!running)return;const dt=Math.min(40,t-(last||t));last=t;spawnT-=dt;const el=(t-t0)/1000;
-  if(spawnT<=0){spawnT=rand(380,620)-el*12;const rock=Math.random()<.3;const d=document.createElement('div');d.className='faller';d.textContent=rock?'💎':'🍕';f.appendChild(d);items.push({d,x:rand(20,fw-20),y:-40,v:rand(1.8,2.8)+el*.1,rock})}
+  if(spawnT<=0){spawnT=rand(450,700);const rock=Math.random()<.4;const d=document.createElement('div');d.className='faller'+(rock?' rock':'');d.textContent=rock?'💎':'🍕';f.appendChild(d);items.push({d,x:rand(20,fw-20),y:-40,v:rand(1.8,2.8),rock})}
   for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt/16;it.d.style.transform=`translate(${it.x-19}px,${it.y}px)`;
-   if(it.y>fh-80&&it.y<fh-20&&Math.abs(it.x-px)<40){it.d.remove();items.splice(i,1);if(it.rock){score=Math.max(0,score-1);sfx.thud();shakeEl(f);pl.textContent='😵'}else{score++;sfx.pop();pl.textContent='😋';burst(...centerOf(pl),10,{colors:['#f4d58d','#ff8fb8','#fff']})}st.querySelector('#ps').textContent=score;continue}
+   if(it.y>fh-80&&it.y<fh-20&&Math.abs(it.x-px)<40){it.d.remove();items.splice(i,1);if(it.rock){score=Math.max(0,score-1);sfx.thud();shakeEl(f);pl.textContent='😵';const t=document.createElement('div');t.className='slaptext';t.style.cssText='font-size:26px;left:50%;top:40%;margin-left:-120px;width:240px;text-align:center';t.textContent="SHARPAY'S ROCKS!";f.appendChild(t);setTimeout(()=>t.remove(),800)}else{score++;sfx.pop();pl.textContent='😋';burst(...centerOf(pl),10,{colors:['#f4d58d','#ff8fb8','#fff']})}st.querySelector('#ps').textContent=score;continue}
    if(it.y>fh){it.d.remove();items.splice(i,1)}}
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
- timerBar(st,20000,async()=>{running=false;items.forEach(i=>i.d.remove());pl.textContent='🥴';await sleep(600);pl.classList.add('plant');sfx.thud();shakeEl(f);await sleep(900);done({title:`${score} SLICES OF SLOPPY PIZZA`,line:'...and then I tried to fight John and fell flat on my face.'})});
+ timerBar(st,60000,async()=>{running=false;items.forEach(i=>i.d.remove());pl.textContent='🥴';await sleep(600);pl.classList.add('plant');sfx.thud();shakeEl(f);await sleep(900);done({title:`${score} SLICES OF SLOPPY PIZZA`,line:'...and then I tried to fight John and fell flat on my face.'})});
 };
 
 G.haunt=(st,done)=>{
