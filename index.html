@@ -41,6 +41,8 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 #controls{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:900;display:flex;gap:8px}
 #controls button{width:40px;height:40px;border-radius:50%;border:none;background:rgba(5,34,39,.85);box-shadow:0 0 0 1px rgba(244,213,141,.5);font-size:18px;color:#fff;cursor:pointer}
 #controls button.off{opacity:.45}
+#restartBtn{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:900;width:40px;height:40px;border-radius:50%;border:none;background:rgba(5,34,39,.85);box-shadow:0 0 0 1px rgba(244,213,141,.5);font-size:22px;color:var(--gold);cursor:pointer;transition:transform .2s}
+#restartBtn.armed{transform:rotate(-90deg);box-shadow:0 0 0 2px var(--gold),0 0 16px var(--gold)}
 
 /* intro */
 .kicker{font-family:'Cormorant Garamond';font-style:italic;font-size:20px;color:var(--mint);letter-spacing:1px}
@@ -257,6 +259,7 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 <div class="toast" id="toast"></div>
 <div id="instr"><div></div></div>
 
+<button id="restartBtn" title="Restart">↻</button>
 <div id="controls">
   <button id="musicBtn" title="Music">🎵</button>
   <button id="soundBtn" title="Sound">🔊</button>
@@ -415,21 +418,21 @@ G.cover=(st,done)=>{
 
 G.gerald=(st,done)=>{
  st.innerHTML=`<div class="claws"></div>
- <svg class="cat" viewBox="0 0 220 190">
-  <path class="tail" d="M170 150 Q215 130 200 80 Q196 70 188 78 Q198 120 160 138Z" fill="#8a8f98"/>
-  <ellipse cx="110" cy="140" rx="78" ry="46" fill="#9aa0aa"/>
-  <ellipse cx="110" cy="150" rx="46" ry="28" fill="#d9dce2"/>
-  <path class="ear earL" d="M64 58 L72 18 L98 48Z" fill="#8a8f98"/>
-  <path class="ear earR" d="M156 58 L148 18 L122 48Z" fill="#8a8f98"/>
+ <svg class="cat" viewBox="0 0 220 194">
+  <path class="tail" d="M178 150 Q218 130 204 80 Q200 70 192 78 Q202 120 168 140Z" fill="#141418" stroke="rgba(196,245,234,.35)" stroke-width="2"/>
+  <ellipse cx="110" cy="138" rx="96" ry="56" fill="#1b1b21" stroke="rgba(196,245,234,.35)" stroke-width="2"/>
+  <ellipse cx="110" cy="150" rx="60" ry="34" fill="#26262e"/>
+  <path class="ear earL" d="M62 58 L70 16 L98 46Z" fill="#141418" stroke="rgba(196,245,234,.35)" stroke-width="2"/>
+  <path class="ear earR" d="M158 58 L150 16 L122 46Z" fill="#141418" stroke="rgba(196,245,234,.35)" stroke-width="2"/>
   <path d="M74 50 L78 30 L90 46Z M146 50 L142 30 L130 46Z" fill="#ffb6cf"/>
-  <circle cx="110" cy="80" r="50" fill="#9aa0aa"/>
-  <path d="M80 60 Q90 70 100 60 M120 60 Q130 70 140 60" stroke="#7b808a" stroke-width="3" fill="none"/>
+  <circle cx="110" cy="80" r="54" fill="#1b1b21" stroke="rgba(196,245,234,.35)" stroke-width="2"/>
+  <circle cx="92" cy="98" r="10" fill="#22222a"/><circle cx="128" cy="98" r="10" fill="#22222a"/>
   <g class="eyes"><ellipse cx="92" cy="80" rx="9" ry="11" fill="#c6f26b"/><ellipse cx="128" cy="80" rx="9" ry="11" fill="#c6f26b"/><ellipse class="pup" cx="92" cy="80" rx="3" ry="9" fill="#111"/><ellipse class="pup" cx="128" cy="80" rx="3" ry="9" fill="#111"/></g>
-  <path class="brow" d="M80 64 L102 72 M140 64 L118 72" stroke="#3b3f46" stroke-width="4" stroke-linecap="round" opacity="0"/>
+  <path class="brow" d="M80 64 L102 72 M140 64 L118 72" stroke="#9aa0aa" stroke-width="4" stroke-linecap="round" opacity="0"/>
   <path d="M106 96 L114 96 L110 101Z" fill="#ff8fb8"/>
-  <path d="M110 101 Q104 108 98 104 M110 101 Q116 108 122 104" stroke="#3b3f46" stroke-width="2" fill="none"/>
+  <path d="M110 101 Q104 108 98 104 M110 101 Q116 108 122 104" stroke="#8a8f98" stroke-width="2" fill="none"/>
   <path d="M70 98 L40 92 M70 104 L40 106 M150 98 L180 92 M150 104 L180 106" stroke="#fff" stroke-width="1.5"/>
-  <ellipse cx="74" cy="178" rx="16" ry="8" fill="#9aa0aa"/><ellipse cx="146" cy="178" rx="16" ry="8" fill="#9aa0aa"/>
+  <ellipse cx="66" cy="182" rx="20" ry="9" fill="#26262e"/><ellipse cx="154" cy="182" rx="20" ry="9" fill="#26262e"/>
  </svg>
  <div class="gtitle">Gerald</div>
  <div class="rumble">mrrrrr</div>
@@ -611,6 +614,9 @@ const FINAL={n:'The Crown Jewel Palace',land:'Where the Best Is Yet to Come',ic:
 /* ---------- state ---------- */
 let S=store.get()||{pos:0,done:[],seenBird:false};
 function save(){store.set(S)}
+
+/* ---------- restart ---------- */
+$('#restartBtn').onclick=()=>{const b=$('#restartBtn');ac();if(b.classList.contains('armed')){S={pos:0,done:[],seenBird:false};save();location.reload();return}b.classList.add('armed');sfx.tap();toast('Tap ↻ again to restart from the beginning',2600);clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('armed'),2800)};
 
 /* ---------- intro ---------- */
 $('#seal').onclick=async()=>{ac();startMusic();sfx.chime();const env=$('#env');env.classList.add('open');$('#hint').style.opacity=0;burst(...centerOf($('#seal')),80,{up:4});await sleep(2600);
