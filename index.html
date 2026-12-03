@@ -725,11 +725,11 @@ $('#seal').onclick=async()=>{ac();startPlaylist();sfx.chime();const env=$('#env'
  runBird()};
 
 function splat(x,y){const r=(a,b)=>a+Math.random()*(b-a);let blobs='<circle r="20"/>';for(let k=0;k<11;k++){const a=Math.random()*6.283,d=r(16,44),rr=r(3,10);blobs+=`<circle cx="${(Math.cos(a)*d).toFixed(1)}" cy="${(Math.sin(a)*d).toFixed(1)}" r="${rr.toFixed(1)}"/>`;if(k<5)blobs+=`<ellipse cx="${(Math.cos(a)*d*.55).toFixed(1)}" cy="${(Math.sin(a)*d*.55).toFixed(1)}" rx="${(d*.45).toFixed(1)}" ry="${(rr*.55).toFixed(1)}" transform="rotate(${(a*57.3).toFixed(0)} ${(Math.cos(a)*d*.55).toFixed(1)} ${(Math.sin(a)*d*.55).toFixed(1)})"/>`}
- const e=document.createElement('div');e.className='splat';e.style.left=x+'px';e.style.top=y+'px';e.innerHTML=`<svg viewBox="-60 -60 120 120" width="130" height="130"><g fill="#c8102e">${blobs}</g><circle cx="-7" cy="-7" r="5" fill="rgba(255,255,255,.35)"/></svg>`;document.body.appendChild(e);setTimeout(()=>e.classList.add('out'),1100);setTimeout(()=>e.remove(),1800)}
+ const e=document.createElement('div');e.className='splat';e.style.left=x+'px';e.style.top=y+'px';e.innerHTML=`<svg viewBox="-60 -60 120 120" width="130" height="130"><g fill="#8b0a1a">${blobs}</g><circle cx="-7" cy="-7" r="5" fill="rgba(255,255,255,.22)"/></svg>`;document.body.appendChild(e);setTimeout(()=>e.classList.add('out'),1100);setTimeout(()=>e.remove(),1800)}
 async function runBird(){const b=$('#bird');b.classList.remove('hidden');const bird=$('#birdy'),sp=$('#speech'),pu=$('#punch');
  await sleep(300);bird.classList.add('in');for(let i=0;i<6;i++){tone(2400+i*120,.08,'sine',.05,i*.12)}
  await sleep(1700);bird.classList.add('perched');sp.classList.add('show');await typeOut(sp,'A little birdy told me it\'s your birthday...',45);
- await sleep(1300);flash();sfx.bang();$('#bang').classList.add('show');shakeEl(b);const [bx,by]=centerOf(bird);bird.style.opacity=0;feathers(bx,by);splat(bx,by);burst(bx,by,28,{colors:['#c8102e','#e01e3c','#9b0d22','#ff3b5c'],type:'dot',speed:9,up:3});sp.classList.remove('show');
+ await sleep(1300);flash();sfx.bang();$('#bang').classList.add('show');shakeEl(b);const [bx,by]=centerOf(bird);bird.style.opacity=0;feathers(bx,by);splat(bx,by);burst(bx,by,28,{colors:['#8b0a1a','#a50f22','#6e0714','#b3122a'],type:'dot',speed:9,up:3});sp.classList.remove('show');
  await sleep(900);$('#bang').classList.remove('show');
  document.querySelector('#bird .stagebox').classList.add('shrink');await sleep(350);pu.innerHTML='<span></span>';await typeOut(pu.firstChild,'...and then I shot it because why the fuck was it talking?',38);
  
