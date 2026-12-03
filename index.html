@@ -261,7 +261,6 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 
 <button id="restartBtn" title="Restart">↻</button>
 <div id="controls">
-  <button id="musicBtn" title="Music">🎵</button>
   <button id="soundBtn" title="Sound">🔊</button>
 </div>
 
@@ -375,8 +374,7 @@ function startMusic(){const c=ac();if(!c||A.music)return;const bus=c.createGain(
    noise(.04,s%2?.035:.05,7000,t-c.currentTime,'highpass',bus);
    next+=step;n++}}
  A.music={bus,timer:setInterval(sched,90)};sched()}
-function setMusic(on){A.musicOn=on;$('#musicBtn').classList.toggle('off',!on);if(!A.music){if(on)startMusic();return}const c=A.ctx;A.music.bus.gain.cancelScheduledValues(c.currentTime);A.music.bus.gain.setTargetAtTime(on?.55:0,c.currentTime,.3)}
-$('#musicBtn').onclick=()=>{ac();setMusic(!A.musicOn)};
+function setMusic(on){A.musicOn=on;if(!A.music){if(on)startMusic();return}const c=A.ctx;A.music.bus.gain.cancelScheduledValues(c.currentTime);A.music.bus.gain.setTargetAtTime(on?.55:0,c.currentTime,.3)}
 $('#soundBtn').onclick=()=>{ac();A.muted=!A.muted;$('#soundBtn').classList.toggle('off',A.muted);$('#soundBtn').textContent=A.muted?'🔇':'🔊';if(A.master)A.master.gain.setTargetAtTime(A.muted?0:.8,A.ctx.currentTime,.05)};
 
 /* ---------- particles ---------- */
