@@ -519,10 +519,10 @@ G.gerald=(st,done)=>{
  const cat=st.querySelector('.cat'),rum=st.querySelector('.rumble'),brow=st.querySelector('.brow');let g=growl(),k=0;
  const iv=setInterval(()=>{k++;rum.textContent='mrrr'+'R'.repeat(k*2)+'rrr';rum.style.fontSize=(16+k*2.4)+'px';if(k>5){cat.classList.add('mad');brow.setAttribute('opacity',1);cat.querySelectorAll('.pup').forEach(p=>p.setAttribute('rx',1.4))}shakeEl(rum)},1000);
  let tb;
- const attack=(title)=>{const cl=st.querySelector('.claws');cl.innerHTML='<i style="left:30%"></i><i style="left:46%;animation-delay:.05s"></i><i style="left:62%;animation-delay:.1s"></i>';sfx.hiss();shakeEl($('#panel'));setTimeout(()=>done({title,line:'Matthew did try to warn you: "He\'s about to attack you."'}),1100)};
+ const attack=(title,ln)=>{const cl=st.querySelector('.claws');cl.innerHTML='<i style="left:30%"></i><i style="left:46%;animation-delay:.05s"></i><i style="left:62%;animation-delay:.1s"></i>';sfx.hiss();shakeEl($('#panel'));setTimeout(()=>done({title,line:ln||'Matthew did try to warn you: "He\'s about to attack you."'}),1100)};
  const end=once(a=>{tb.stop();clearInterval(iv);g.stop();st.querySelectorAll('.opt').forEach(b=>b.disabled=true);
-  if(a==='back'){sfx.win();burst(...centerOf(cat),40);done({title:'You survived Gerald!',line:'Good call, because Gerald was not playing.'})}
-  else attack(a==='aww'?'Gerald has chosen violence.':'Too slow. Gerald attacks.')});
+  if(a==='back'){sfx.win();burst(...centerOf(cat),40);done({title:'You survived Gerald!',line:'Because now you know!'})}
+  else attack(a==='aww'?'Gerald has chosen violence.':'Too slow. Gerald attacks.',a==='aww'?'Fool me twice!':'')});
  st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>end(b.dataset.a));
  tb=timerBar(st,15000,()=>end('timeout'));
 };
@@ -549,7 +549,7 @@ G.slots=(st,done)=>{
   const ivs=reels.map(r=>{r.classList.add('spin');return setInterval(()=>{r.firstChild.textContent=pick(items)[0];sfx.tap()},70)});
   for(let i=0;i<3;i++){await sleep(800+i*450);clearInterval(ivs[i]);reels[i].classList.remove('spin');reels[i].firstChild.textContent=win[0];sfx.coin();shakeEl(reels[i])}
   sfx.win();confetti(120);burst(...centerOf(reels[1]),60);await sleep(900);
-  done({title:`JACKPOT: ${win[1].toUpperCase()}!`,line:'You\'re gonna have this every day for two weeks straight and then never want it again.'})};
+  done({title:`JACKPOT: ${win[1].toUpperCase()}!`,line:'You\'ll stay on this for several months then be over it.'})};
 };
 
 G.pizza=(st,done)=>{
@@ -669,7 +669,7 @@ G.gifts=(st,done)=>{
  let opened=0;
  st.querySelectorAll('.gift').forEach((g,i)=>g.onclick=async()=>{if(g.classList.contains('open'))return;g.classList.add('open');sfx.whoosh();await sleep(250);sfx.chime();burst(...centerOf(g),60,{up:5});
   const c=document.createElement('div');c.className='giftcard';c.innerHTML=`<div class="mem"><div class="wax">S</div><div class="from">a gift from Matthew</div><h3>${G4[i][0]}</h3><p style="text-align:center">${G4[i][1]}</p><button class="btn small" style="margin-top:18px">Keep it 💎</button></div>`;
-  $('#panel').appendChild(c);c.querySelector('button').onclick=()=>{c.remove();opened++;if(opened===4){confetti(100);setTimeout(()=>done({title:'ALL FOUR, UNWRAPPED',line:'I just wanted you to see what I see in you.'}),500)}}});
+  $('#panel').appendChild(c);c.querySelector('button').onclick=()=>{c.remove();opened++;if(opened===4){confetti(100);setTimeout(()=>done({title:'ALL FOUR, UNWRAPPED',line:'None of these were ever really from me. They were always yours. I just wanted you to see what I see in you.'}),500)}}});
 };
 
 /* ===== STATIONS ===== */
