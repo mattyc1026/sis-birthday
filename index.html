@@ -549,7 +549,7 @@ G.right=(st,done)=>{
  const R=[['A friend calls at 2 AM, heart in pieces.','The call that lasts till sunrise',['Let it go to voicemail','A thumbs up 👍']],
   ['Someone needs the truth, not a pretty lie.','Honesty, served with love',['Change the subject','Tell them what they want to hear']],
   ['Someone is stuck on a problem they can\'t untangle.','A deep dive, the facts, and a plan',['"Good luck with that"','"Sounds like a you problem"']],
-  ['Your brother needs a cover story. Right now.','A sick cat that never existed',['Awkward silence','The actual truth (sorry, Matthew)']]];
+  ['Your brother needs a cover story. Right now.','A sick cat that was perfectly healthy',['Awkward silence','The actual truth (sorry, Matthew)']]];
  let r=0,score=0;
  function round(){if(r>=R.length){done({title:`${score}/4: JUST THE RIGHT THING`,line:'Somehow you always have exactly what someone needs. Today, it\'s your turn to receive.'});return}
   const [q,a,w]=R[r];st.innerHTML=`<div class="hud" style="position:static">${r+1} / 4</div><div class="prob">${q}</div><div class="opts"></div>`;const box=st.querySelector('.opts');let tb;
