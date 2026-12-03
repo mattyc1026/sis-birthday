@@ -490,7 +490,7 @@ G.cover=(st,done)=>{
  opts.forEach(([t,ok])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{
    box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
    if(ok){b.classList.add('right');sfx.win();burst(...centerOf(b),50);setTimeout(()=>end({title:'LEGENDARY.',line:'Zero context but you peeped something was awry.'}),700)}
-   else{b.classList.add('wrong');sfx.lose();setTimeout(()=>end({title:'Respectable...',line:'...but the real Sis went with "his cat is sick." With zero information. Iconic.'}),700)}
+   else{b.classList.add('wrong');sfx.lose();setTimeout(()=>end({title:'Respectable...',line:'...but the real Sis went with "his cat is sick" without even knowing what was going on.'}),700)}
  };box.appendChild(b)});
  tb=timerBar(st,20000,()=>end({title:'Mona is still standing there...',line:'The real Sis didn\'t even hesitate: "his cat is sick."'}));
 };
@@ -521,7 +521,7 @@ G.gerald=(st,done)=>{
  let tb;
  const attack=(title)=>{const cl=st.querySelector('.claws');cl.innerHTML='<i style="left:30%"></i><i style="left:46%;animation-delay:.05s"></i><i style="left:62%;animation-delay:.1s"></i>';sfx.hiss();shakeEl($('#panel'));setTimeout(()=>done({title,line:'Matthew did try to warn you: "He\'s about to attack you."'}),1100)};
  const end=once(a=>{tb.stop();clearInterval(iv);g.stop();st.querySelectorAll('.opt').forEach(b=>b.disabled=true);
-  if(a==='back'){sfx.win();burst(...centerOf(cat),40);done({title:'You survived Gerald!',line:'Past you did NOT read the room. Present you? A legend.'})}
+  if(a==='back'){sfx.win();burst(...centerOf(cat),40);done({title:'You survived Gerald!',line:'Good call, because Gerald was not playing.'})}
   else attack(a==='aww'?'Gerald has chosen violence.':'Too slow. Gerald attacks.')});
  st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>end(b.dataset.a));
  tb=timerBar(st,15000,()=>end('timeout'));
@@ -536,7 +536,7 @@ G.tortilla=(st,done)=>{
   score+=pts;if(pts){sfx.slap();tt.classList.add('squash');setTimeout(()=>tt.classList.remove('squash'),140);const h=document.createElement('div');h.className='hand';h.textContent='🖐️';zone.appendChild(h);setTimeout(()=>h.remove(),500);burst(...centerOf(tt),pts*20,{colors:['#fbe7b5','#f0cf87','#fff','#7fe3cf']});shakeEl($('#panel'))}
   const p=document.createElement('div');p.className='slaptext';p.textContent=lab;zone.appendChild(p);setTimeout(()=>p.remove(),800);
   st.querySelector('#tscore').textContent='Slap score: '+score;
-  if(round<3)setTimeout(go,1000);else setTimeout(()=>done(score>=4?{title:'TORTILLA CHAMPION',line:`${score}/6 slap points. Undefeated. Undisputed. Unbothered.`}:{title:'The tortilla wins this time',line:`${score}/6 slap points. A rematch is required. In person.`}),1100)}
+  if(round<3)setTimeout(go,1000);else setTimeout(()=>done(score>=4?{title:'TORTILLA CHAMPION',line:`${score} out of 6 slap points. You're still the tortilla slap champ.`}:{title:'The tortilla wins this time',line:`${score} out of 6 slap points. We need a rematch in person.`}),1100)}
  zone.addEventListener('pointerdown',()=>{if(!running)return;running=false;cancelAnimationFrame(raf);judge(s)});
  setTimeout(go,400);
 };
@@ -549,7 +549,7 @@ G.slots=(st,done)=>{
   const ivs=reels.map(r=>{r.classList.add('spin');return setInterval(()=>{r.firstChild.textContent=pick(items)[0];sfx.tap()},70)});
   for(let i=0;i<3;i++){await sleep(800+i*450);clearInterval(ivs[i]);reels[i].classList.remove('spin');reels[i].firstChild.textContent=win[0];sfx.coin();shakeEl(reels[i])}
   sfx.win();confetti(120);burst(...centerOf(reels[1]),60);await sleep(900);
-  done({title:`JACKPOT: ${win[1].toUpperCase()}!`,line:'Your new obsession. Every single day... for exactly two weeks. Then never again.'})};
+  done({title:`JACKPOT: ${win[1].toUpperCase()}!`,line:'You\'re gonna have this every day for two weeks straight and then never want it again.'})};
 };
 
 G.pizza=(st,done)=>{
@@ -581,7 +581,7 @@ G.haunt=(st,done)=>{
  const mv=e=>{const r=rm.getBoundingClientRect();dk.style.setProperty('--x',(e.clientX-r.left)+'px');dk.style.setProperty('--y',(e.clientY-r.top)+'px')};
  rm.addEventListener('pointermove',mv);rm.addEventListener('pointerdown',mv);
  sfx.snore();const sn=setInterval(sfx.snore,2200);
- const go=once(async()=>{clearInterval(sn);const s=document.createElement('div');s.className='scare';s.textContent='#@!%&$*!!!';document.body.appendChild(s);flash();sfx.scream();if(navigator.vibrate)navigator.vibrate([200,60,200]);await sleep(1500);s.remove();done({title:'BASED ON A TRUE STORY',line:'Scarier than every horror movie you\'ve ever watched. And I was asleep for it.'})});
+ const go=once(async()=>{clearInterval(sn);const s=document.createElement('div');s.className='scare';s.textContent='#@!%&$*!!!';document.body.appendChild(s);flash();sfx.scream();if(navigator.vibrate)navigator.vibrate([200,60,200]);await sleep(1500);s.remove();done({title:'BASED ON A TRUE STORY',line:'That was scarier than any horror movie you\'ve ever watched, and I was asleep the whole time.'})});
  st.querySelector('#sleeper').addEventListener('pointerdown',e=>{e.stopPropagation();go()});
  setTimeout(go,30000);
 };
@@ -596,7 +596,7 @@ G.facetime=(st,done)=>{
   d.onclick=()=>{if(d.classList.contains('open'))return;d.classList.add('open');d.innerHTML=`${em}<small>${lab}</small>`;if(isT){sfx.win();burst(...centerOf(d),60);setTimeout(()=>end({title:'FOUND HER!',line:'She was upstairs the whole time... so who was I talking to??'}),900)}else{sfx.tap()}};fl.appendChild(d)}
  fl.insertAdjacentHTML('beforeend','<div class="floorlbl">Downstairs</div>');
  for(let i=0;i<3;i++){const d=document.createElement('div');if(i===1){d.className='rm me';d.innerHTML='🗣️<small>Matthew, talking to... ?</small>'}else{d.className='rm';d.textContent='🚪';const [em,lab]=fill[k++];d.onclick=()=>{if(d.classList.contains('open'))return;d.classList.add('open');d.innerHTML=`${em}<small>${lab}</small>`;sfx.tap()}}fl.appendChild(d)}
- tb=timerBar(st,25000,()=>end({title:'Time\'s up!',line:'She was upstairs. I was downstairs. Talking to myself. Fully committed.'}));
+ tb=timerBar(st,25000,()=>end({title:'Time\'s up!',line:'She was upstairs the whole time and I was downstairs talking to myself.'}));
 };
 
 G.windows=(st,done)=>{
@@ -606,7 +606,7 @@ G.windows=(st,done)=>{
   w.addEventListener('pointerdown',()=>{if(!running||!w.classList.contains('open'))return;w.classList.remove('open');clearTimeout(w._t);w.querySelector('.gaybub')?.remove();score++;st.querySelector('#ws').textContent=score;sfx.thud();burst(...centerOf(w),12)});wl.appendChild(w);ws.push(w)}
  function popOne(){if(!running)return;const closed=ws.filter(w=>!w.classList.contains('open'));if(closed.length){const w=pick(closed);w.classList.add('open');if(Math.random()<.6){const b=document.createElement('div');b.className='gaybub';b.textContent='hey..... you\'re gay';w.appendChild(b)}sfx.pop();w._t=setTimeout(()=>{w.classList.remove('open');w.querySelector('.gaybub')?.remove()},1900)}setTimeout(popOne,rand(650,1000))}
  popOne();
- timerBar(st,18000,async()=>{running=false;ws.forEach(w=>{clearTimeout(w._t);w.classList.remove('open');w.querySelector('.gaybub')?.remove()});await sleep(900);const w=ws[1];w.classList.add('open');const b=document.createElement('div');b.className='gaybub';b.style.fontSize='13px';b.textContent='hey..... you\'re gay';w.appendChild(b);sfx.chime();await sleep(2200);done({title:`${score} WINDOWS SLAMMED`,line:'But you can never truly close the window. "hey..... you\'re gay."'})});
+ timerBar(st,18000,async()=>{running=false;ws.forEach(w=>{clearTimeout(w._t);w.classList.remove('open');w.querySelector('.gaybub')?.remove()});await sleep(900);const w=ws[1];w.classList.add('open');const b=document.createElement('div');b.className='gaybub';b.style.fontSize='13px';b.textContent='hey..... you\'re gay';w.appendChild(b);sfx.chime();await sleep(2200);done({title:`${score} WINDOWS SLAMMED`,line:'You can slam them all you want, but that one\'s always gonna pop back open. "hey..... you\'re gay."'})});
 };
 
 G.scratch=(st,done)=>{
@@ -623,10 +623,10 @@ G.scratch=(st,done)=>{
 };
 
 G.toast=(st,done)=>{
- const lines=['To all nighters.','To empty bottles and full hearts.','To the realest conversations of my life.'];
+ const lines=['To all the all nighters.','To every bottle we finished.','To the realest conversations of my life.'];
  st.innerHTML=`<div class="gtitle">Tap the glasses</div><div class="glasses" id="gl"><div class="glass l">🍷</div><div class="glass r">🍷</div></div><div class="toasts" id="ts"></div>`;
  const gl=st.querySelector('#gl'),ts=st.querySelector('#ts');let k=0,busy=false;
- gl.addEventListener('pointerdown',async()=>{if(busy||k>=3)return;busy=true;gl.classList.add('clink');await sleep(230);sfx.clink();burst(...centerOf(gl),30,{colors:['#f4d58d','#fff','#ffd1e3'],speed:6});const d=document.createElement('div');d.textContent=lines[k];ts.appendChild(d);k++;await sleep(450);gl.classList.remove('clink');busy=false;if(k===3){await sleep(1200);done({title:'CHEERS TO US 🥂',line:'Every all nighter. Every bottle. Every 3 AM heart to heart.'})}});
+ gl.addEventListener('pointerdown',async()=>{if(busy||k>=3)return;busy=true;gl.classList.add('clink');await sleep(230);sfx.clink();burst(...centerOf(gl),30,{colors:['#f4d58d','#fff','#ffd1e3'],speed:6});const d=document.createElement('div');d.textContent=lines[k];ts.appendChild(d);k++;await sleep(450);gl.classList.remove('clink');busy=false;if(k===3){await sleep(1200);done({title:'CHEERS TO US 🥂',line:'Here\'s to all those nights we stayed up talking until the sun came up.'})}});
 };
 
 G.right=(st,done)=>{
@@ -635,7 +635,7 @@ G.right=(st,done)=>{
   ['Someone is stuck on a problem they can\'t untangle.','A deep dive, the facts, and a plan',['"Good luck with that"','"Sounds like a you problem"']],
   ['A friend is stuck on a song they just can\'t finish.','Rhyme "FOUPEE" with "VOULEZ-VOUS KAY"',['The perfect next line','"Just give up on it"']]];
  let r=0,score=0;
- function round(){if(r>=R.length){done({title:`${score}/4: JUST THE RIGHT THING`,line:'Somehow you always have exactly what someone needs. Today, it\'s your turn to receive.'});return}
+ function round(){if(r>=R.length){done({title:`${score}/4: JUST THE RIGHT THING`,line:'You always seem to have exactly what someone needs, so today it\'s your turn to be on the receiving end.'});return}
   const [q,a,w]=R[r];st.innerHTML=`<div class="hud" style="position:static">${r+1} / 4</div><div class="prob">${q}</div><div class="opts"></div>`;const box=st.querySelector('.opts');let tb;
   const fin=once(ok=>{tb.stop();box.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.ok)b.classList.add('right')});if(ok){score++;sfx.win()}else sfx.lose();r++;setTimeout(round,1000)});
   shuffle([[a,1],...w.map(x=>[x,0])]).forEach(([t,ok])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;if(ok)b.dataset.ok=1;b.onclick=()=>{if(ok)burst(...centerOf(b),30);else b.classList.add('wrong');fin(ok)};box.appendChild(b)});
@@ -649,13 +649,13 @@ G.pack=(st,done)=>{
  const deck=shuffle([...good.map(g=>[...g,1]),...bad.map(b=>[...b,0])]);let i=0,score=0;
  st.innerHTML=`<div class="gtitle">What are you taking into the next chapter?</div><div id="cw" style="position:relative;width:100%;height:280px"></div><div class="row2"><button class="btn ghost" id="lv">🗑️ Leave it</button><button class="btn" id="pk">📦 Pack it</button></div><div class="box3" id="b3">&nbsp;</div>`;
  const cw=st.querySelector('#cw'),b3=st.querySelector('#b3');let card,busy=false;
- function show(){if(i>=deck.length){done({title:'PACKED: EVERYTHING THAT MATTERS',line:`${score}/${deck.length} sorted right. Every box, every trip: I\'d do it all again.`});return}
+ function show(){if(i>=deck.length){done({title:'PACKED: EVERYTHING THAT MATTERS',line:`You got ${score} out of ${deck.length} right. I\'d help you move a hundred more times if I had to.`});return}
   const [em,t]=deck[i];card=document.createElement('div');card.className='card';card.innerHTML=`<div class="em">${em}</div><div class="t">${t}</div>`;cw.innerHTML='';cw.appendChild(card);
   let sx=null;card.addEventListener('pointerdown',e=>{sx=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'});
   card.addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/14}deg)`});
   card.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;card.style.transition='';if(dx>70)choose(1);else if(dx<-70)choose(0);else card.style.transform=''})}
  function choose(p){if(busy||i>=deck.length)return;busy=true;const ok=deck[i][2]===p;if(ok){score++;p?sfx.coin():sfx.whoosh()}else sfx.lose();
-  b3.textContent=p?(ok?'Packed. That\'s coming with you. ✨':'Hmm... leave that one behind.'):(ok?'Left behind. Good riddance. 💨':'No no no, that one\'s yours to keep!');
+  b3.textContent=p?(ok?'That one\'s coming with you ✨':'Hmm... leave that one behind.'):(ok?'Good riddance to that one 💨':'No no no, that one\'s yours to keep!');
   card.style.transform='';card.classList.add(p?'goR':'goL');if(p&&ok)burst(...centerOf(card),20);i++;setTimeout(()=>{busy=false;show()},420)}
  st.querySelector('#pk').onclick=()=>choose(1);st.querySelector('#lv').onclick=()=>choose(0);show();
 };
@@ -669,24 +669,24 @@ G.gifts=(st,done)=>{
  let opened=0;
  st.querySelectorAll('.gift').forEach((g,i)=>g.onclick=async()=>{if(g.classList.contains('open'))return;g.classList.add('open');sfx.whoosh();await sleep(250);sfx.chime();burst(...centerOf(g),60,{up:5});
   const c=document.createElement('div');c.className='giftcard';c.innerHTML=`<div class="mem"><div class="wax">S</div><div class="from">a gift from Matthew</div><h3>${G4[i][0]}</h3><p style="text-align:center">${G4[i][1]}</p><button class="btn small" style="margin-top:18px">Keep it 💎</button></div>`;
-  $('#panel').appendChild(c);c.querySelector('button').onclick=()=>{c.remove();opened++;if(opened===4){confetti(100);setTimeout(()=>done({title:'ALL FOUR, UNWRAPPED',line:'None of these were ever really from me. They were always yours.'}),500)}}});
+  $('#panel').appendChild(c);c.querySelector('button').onclick=()=>{c.remove();opened++;if(opened===4){confetti(100);setTimeout(()=>done({title:'ALL FOUR, UNWRAPPED',line:'I just wanted you to see what I see in you.'}),500)}}});
 };
 
 /* ===== STATIONS ===== */
 const ST=[
  {n:'Cover Story Cove',land:'Land of Ride or Die',ic:'🚪',ins:'COVER FOR HIM!',g:'cover',mt:'The Cover Story',m:'When Vicente\'s cousin Mona showed up at the house asking about me, you told her my cat was sick without even knowing what was happening. Somehow you just automatically covered for me, and I ain\'t shit for that (I honestly did not expect her to pop up like that 😭) but that\'s what a sister does!!'},
- {n:'Gerald\'s Growling Grotto',land:'The Read the Room Wilds',ic:'🐈‍⬛',ins:'READ THE ROOM!',g:'gerald',mt:'Gerald\'s Warning',m:'You came up to visit me in Montebello and met Chloe\'s cat, Gerald. His fat ass started making that low, rumbling, long drawn out "meow" that was NOT a meow. That was a war cry. And you, sweet as ever: "awwww, hi kitty." Me: "He\'s about to attack you." Your heart sees the good in everyone. Even Gerald.'},
- {n:'Tortilla Slap Arena',land:'Arena of Legends',ic:'🫓',ins:'SLAP IT!',g:'tortilla',mt:'The Tortilla Slap Game',m:'The tortilla slap game. That\'s it. That\'s the memory. No further explanation will be provided. Some things are just ours, and this one still makes me laugh out loud.'},
- {n:'The Craving Carousel',land:'Boardwalk of Binges',ic:'🎰',ins:'SPIN!',g:'slots',mt:'Your Current Obsession',m:'You\'ve always done this. You go ALL in on one food or drink, have it every single day like your life depends on it, and then one day you\'ve had your fix and it\'s just... over. Done. Never again. Never change. Whatever you\'re on right now, I hope you get your fill today.'},
- {n:'Oceanside Pizza Palace',land:'Realm of Bad Decisions',ic:'🍕',ins:'CATCH THE PIZZA!',g:'pizza',mt:'The Oceanside Incident',m:'That night at your house in Oceanside, I got way too drunk, ate pizza like a raccoon, gave a passionate speech about Sharpay from the Disney Channel and her rocks, then tried to attack John and fell flat on my face. And you still let me come back. That\'s love.'},
- {n:'The 4 AM Haunting',land:'Haunted Hollow',ic:'🕯️',ins:'FIND THE NOISE...',g:'haunt',mt:'The 4 AM Scream',m:'We were in the living room around 4 or 5 in the morning, totally quiet, and I hollered something extremely obscene in my sleep at full volume. Scared you half to death. A better jump scare than any horror movie you\'ve ever watched, and I didn\'t even know I did it.'},
- {n:'FaceTime Phantom Manor',land:'Upstairs, Apparently',ic:'📱',ins:'FIND SIS!',g:'facetime',mt:'The FaceTime Phantom',m:'I was on FaceTime with you, you went upstairs, and when you came back to the phone you caught me in a full conversation... with myself. I was SO confused. I genuinely thought I\'d been talking to you the whole time.'},
+ {n:'Gerald\'s Growling Grotto',land:'The Read the Room Wilds',ic:'🐈‍⬛',ins:'READ THE ROOM!',g:'gerald',mt:'Gerald\'s Warning',m:'You came up to visit me in Montebello and met Chloe\'s cat, Gerald. His fat ass started making that low rumbling, long drawn out meow that wasn\'t even a meow, he was just getting really mad and about to attack. And you were like "awwww hi kitty" with no clue, so I had to tell you "he\'s about to attack you." You really do see the good in everyone, even Gerald.'},
+ {n:'Tortilla Slap Arena',land:'Arena of Legends',ic:'🫓',ins:'SLAP IT!',g:'tortilla',mt:'The Tortilla Slap Game',m:'The tortilla slap game. I\'m not even gonna explain this one because it\'s just ours, and it still makes me laugh every time I think about it.'},
+ {n:'The Craving Carousel',land:'Boardwalk of Binges',ic:'🎰',ins:'SPIN!',g:'slots',mt:'Your Current Obsession',m:'You\'ve always done this thing where you go all in on one food or drink and have it every single day, and then one day you\'ve had your fix and you never touch it again. Never change. Whatever you\'re on right now, I hope you get your fill of it today.'},
+ {n:'Oceanside Pizza Palace',land:'Realm of Bad Decisions',ic:'🍕',ins:'CATCH THE PIZZA!',g:'pizza',mt:'The Oceanside Incident',m:'That night at your house in Oceanside, I got way too drunk, ate pizza like a raccoon, went on and on about Sharpay from the Disney Channel having rocks, then tried to attack John and fell flat on my face. You still let me come back after that, so I know you love me.'},
+ {n:'The 4 AM Haunting',land:'Haunted Hollow',ic:'🕯️',ins:'FIND THE NOISE...',g:'haunt',mt:'The 4 AM Scream',m:'We were in the living room around 4 or 5 in the morning when it was totally quiet, and I hollered something extremely obscene in my sleep at full volume. I scared you half to death and I didn\'t even know I did it.'},
+ {n:'FaceTime Phantom Manor',land:'Upstairs, Apparently',ic:'📱',ins:'FIND SIS!',g:'facetime',mt:'The FaceTime Phantom',m:'I was on FaceTime with you, you went upstairs, and when you came back to the phone you caught me having a whole conversation with myself. I was so confused because I really thought I\'d been talking to you the whole time.'},
  {n:'The Window of Truth',land:'Street of Hard Truths',ic:'🪟',ins:'SLAM THE WINDOWS!',g:'windows',mt:'The Window',m:'"hey..... you\'re gay." From the window. Iconic. And timeless!'},
  {n:'The Lost Footage Vault',land:'Archives of the Lost',ic:'🎞️',ins:'SCRATCH!',g:'scratch',mt:'The Lost Footage',m:'You put on that hazmat suit and looked exactly like an Oompa Loompa, so obviously we had to make a whole video. I can\'t find it anywhere and I wish I could. If it ever turns up, we\'re watching it on Oompa Loop.'},
- {n:'Midnight Wine Lounge',land:'Valley of 3 AM Talks',ic:'🍷',ins:'CLINK!',g:'toast',mt:'All Night Long',m:'Remember when we\'d smoke entire packs of cigarettes and drink bottles of wine all night long like a couple of crackheads? Absolutely unhinged. Also some of the best, realest conversations of my life.'},
- {n:'Wishing Well of Just Right Things',land:'Fountain of Just Right',ic:'⛲',ins:'GIVE THEM WHAT THEY NEED!',g:'right',mt:'Just the Right Thing',m:'You have this way of showing up with exactly what someone needs. The answer. The facts. The honest truth. The plan. The late night talk. The people who have you in their corner are lucky. I know I am.'},
- {n:'Moving Day Mountains',land:'The Long Road Forward',ic:'📦',ins:'PACK IT OR LEAVE IT!',g:'pack',mt:'Moving Day',m:'I helped you pack your things and finally leave that house in Oceanside. I helped you move out of Spring Valley. Every box, every trip, I\'d do it all again. Wherever life takes you next, I\'ll be right there carrying boxes.'},
- {n:'The Hall of Gifts',land:'Hall of Who You Are',ic:'🎁',ins:'UNWRAP!',g:'gifts',mt:'What I Admire Most',m:'I\'ve seen your highs and I\'ve seen your lows. And just when I think I\'ve seen you at your best, you surprise me all over again. There\'s one last stop. Go on, the palace is waiting.'}
+ {n:'Midnight Wine Lounge',land:'Valley of 3 AM Talks',ic:'🍷',ins:'CLINK!',g:'toast',mt:'All Night Long',m:'Remember when we\'d smoke entire packs of cigarettes and drink bottles of wine all night long like a couple of crackheads? It was unhinged, but we had some of the realest conversations of my life on those nights.'},
+ {n:'Wishing Well of Just Right Things',land:'Fountain of Just Right',ic:'⛲',ins:'GIVE THEM WHAT THEY NEED!',g:'right',mt:'Just the Right Thing',m:'You have a way of showing up with exactly what someone needs, whether it\'s the honest truth, the facts, a plan, or a late night talk. Anybody who has you in their corner is lucky, and I know I am.'},
+ {n:'Moving Day Mountains',land:'The Long Road Forward',ic:'📦',ins:'PACK IT OR LEAVE IT!',g:'pack',mt:'Moving Day',m:'I helped you pack your things and finally leave that house in Oceanside, and I helped you move out of Spring Valley. I\'d do it all again in a heartbeat. Wherever you go next, I\'ll be right there helping you carry boxes.'},
+ {n:'The Hall of Gifts',land:'Hall of Who You Are',ic:'🎁',ins:'UNWRAP!',g:'gifts',mt:'What I Admire Most',m:'I\'ve seen your highs and I\'ve seen your lows, and just when I think I\'ve seen you at your best, you surprise me all over again. There\'s one more stop left, and it\'s at the palace.'}
 ];
 const FINAL={n:'The Crown Jewel Palace',land:'Where the Best Is Yet to Come',ic:'🏰'};
 
@@ -858,10 +858,10 @@ async function runFinale(){const f=$('#finale');$('#dock').classList.add('hidden
  <div class="kicker">you made it to the Crown Jewel Palace</div>
  <div class="mem bigletter"><div class="wax">S</div><div class="from" style="text-align:center">a letter from Matthew</div>
  <p>Sis,</p><br>
- <p>There are literally thousands of other moments I could spend hours and hours retelling. But here's the point: you're my best friend.</p><br>
- <p>I'm so grateful for you. For all the joy you bring into my life, for our connection, and for our friendship.</p><br>
- <p>I admire how you stay curious about life, despite everything you've faced. How you keep an open heart, despite every time you've been burned. How you keep searching within yourself, even when you've felt empty. And how you keep the light on for others, even when you're in darkness yourself.</p><br>
- <p>I've seen your highs and I've seen your lows. And whenever I think I've seen you at your best, you always surprise me again. Which is how I know...</p><br>
+ <p>There are literally thousands of other moments I could spend hours and hours retelling, but the point is you're my best friend.</p><br>
+ <p>I'm so grateful for you and all the joy you bring into my life, and for our connection and our friendship.</p><br>
+ <p>I admire your ability to stay curious about life despite all of the challenges you've faced, to keep an open heart despite all the times you've been burned, to keep searching within yourself despite all the times you've felt empty, and to keep the light on for others even when you're in darkness yourself.</p><br>
+ <p>I've seen your highs and I've seen your lows, and whenever I think I've seen you at your best, you always surprise me again, which is how I know...</p><br>
  <p style="font-size:26px;font-weight:700;text-align:center;color:#0d6b66">the best is yet to come.</p><br>
  <p>I love you so much, and I would do anything for you. Happy birthday, Alyssa.</p>
  <p class="sig">Love always, Matthew</p></div>
