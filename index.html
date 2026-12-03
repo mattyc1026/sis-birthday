@@ -584,7 +584,7 @@ G.haunt=(st,done)=>{
 };
 
 G.facetime=(st,done)=>{
- const rooms=[['🧺','just laundry'],['🕷️','a spider. nope.'],['👻','a ghost (cute)'],['🍕','old pizza'],['🪞','a mirror'],['🐈','is that Gerald??']];
+ const rooms=[['🧺','just laundry'],['🕷️','a spider. nope.'],['👻','a ghost (cute)'],['🍕','old pizza'],['🪞','a mirror'],['🐈‍⬛','is that Gerald??']];
  st.innerHTML=`<div class="bub" style="margin-bottom:12px">📱 "...and that's why I think, wait, hello?"</div><div class="house"><div class="roof"></div><div class="floors" id="fl"></div></div>`;
  const fl=st.querySelector('#fl');const target=Math.floor(Math.random()*3);const fill=shuffle(rooms);let k=0;let tb;
  const end=once(r=>{tb.stop();fl.querySelectorAll('.rm').forEach(x=>x.onclick=null);done(r)});
@@ -672,7 +672,7 @@ G.gifts=(st,done)=>{
 /* ===== STATIONS ===== */
 const ST=[
  {n:'Cover Story Cove',land:'Land of Ride or Die',ic:'🚪',ins:'COVER FOR HIM!',g:'cover',mt:'The Cover Story',m:'When Vicente\'s cousin Mona showed up at the house asking about me, you told her my cat was sick without even knowing what was happening. Somehow you just automatically covered for me, and I ain\'t shit for that (I honestly did not expect her to pop up like that 😭) but that\'s what a sister does!!'},
- {n:'Gerald\'s Growling Grotto',land:'The Read the Room Wilds',ic:'🐈',ins:'READ THE ROOM!',g:'gerald',mt:'Gerald\'s Warning',m:'You came up to visit me in Montebello and met Chloe\'s cat, Gerald. His fat ass started making that low, rumbling, long drawn out "meow" that was NOT a meow. That was a war cry. And you, sweet as ever: "awwww, hi kitty." Me: "He\'s about to attack you." Your heart sees the good in everyone. Even Gerald.'},
+ {n:'Gerald\'s Growling Grotto',land:'The Read the Room Wilds',ic:'🐈‍⬛',ins:'READ THE ROOM!',g:'gerald',mt:'Gerald\'s Warning',m:'You came up to visit me in Montebello and met Chloe\'s cat, Gerald. His fat ass started making that low, rumbling, long drawn out "meow" that was NOT a meow. That was a war cry. And you, sweet as ever: "awwww, hi kitty." Me: "He\'s about to attack you." Your heart sees the good in everyone. Even Gerald.'},
  {n:'Tortilla Slap Arena',land:'Arena of Legends',ic:'🫓',ins:'SLAP IT!',g:'tortilla',mt:'The Tortilla Slap Game',m:'The tortilla slap game. That\'s it. That\'s the memory. No further explanation will be provided. Some things are just ours, and this one still makes me laugh out loud.'},
  {n:'The Craving Carousel',land:'Boardwalk of Binges',ic:'🎰',ins:'SPIN!',g:'slots',mt:'Your Current Obsession',m:'You\'ve always done this. You go ALL in on one food or drink, have it every single day like your life depends on it, and then one day you\'ve had your fix and it\'s just... over. Done. Never again. Never change. Whatever you\'re on right now, I hope you get your fill today.'},
  {n:'Oceanside Pizza Palace',land:'Realm of Bad Decisions',ic:'🍕',ins:'CATCH THE PIZZA!',g:'pizza',mt:'The Oceanside Incident',m:'That night at your house in Oceanside, I got way too drunk, ate pizza like a raccoon, gave a passionate speech about Sharpay from the Disney Channel and her rocks, then tried to attack John and fell flat on my face. And you still let me come back. That\'s love.'},
