@@ -477,7 +477,7 @@ G.pizza=(st,done)=>{
  function frame(t){if(!running)return;const dt=Math.min(40,t-(last||t));last=t;spawnT-=dt;const el=(t-t0)/1000;
   if(spawnT<=0){spawnT=rand(450,700);const rock=Math.random()<.4;const d=document.createElement('div');d.className='faller'+(rock?' rock':'');d.textContent=rock?'💎':'🍕';f.appendChild(d);items.push({d,x:rand(20,fw-20),y:-40,v:rand(1.8,2.8),rock})}
   for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt/16;it.d.style.transform=`translate(${it.x-19}px,${it.y}px)`;
-   if(it.y>fh-80&&it.y<fh-20&&Math.abs(it.x-px)<40){it.d.remove();items.splice(i,1);if(it.rock){score=Math.max(0,score-1);sfx.thud();shakeEl(f);pl.textContent='😵';const t=document.createElement('div');t.className='slaptext';t.style.cssText='font-size:26px;left:50%;top:40%;margin-left:-120px;width:240px;text-align:center';t.textContent="SHARPAY'S ROCKS!";f.appendChild(t);setTimeout(()=>t.remove(),800)}else{score++;sfx.pop();pl.textContent='😋';burst(...centerOf(pl),10,{colors:['#f4d58d','#ff8fb8','#fff']})}st.querySelector('#ps').textContent=score;continue}
+   if(it.y>fh-80&&it.y<fh-20&&Math.abs(it.x-px)<40){it.d.remove();items.splice(i,1);if(it.rock){score=Math.max(0,score-1);sfx.thud();shakeEl(f);pl.textContent='😵';const t=document.createElement('div');t.className='slaptext';t.style.cssText='font-size:26px;left:50%;top:40%;margin-left:-120px;width:240px;text-align:center';t.textContent="SHE DID, ACTUALLY";f.appendChild(t);setTimeout(()=>t.remove(),800)}else{score++;sfx.pop();pl.textContent='😋';burst(...centerOf(pl),10,{colors:['#f4d58d','#ff8fb8','#fff']})}st.querySelector('#ps').textContent=score;continue}
    if(it.y>fh){it.d.remove();items.splice(i,1)}}
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
