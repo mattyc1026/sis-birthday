@@ -126,6 +126,9 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 .bang.show{transform:translate(-50%,0) scale(1) rotate(-12deg)}
 .punch{font-family:'Cormorant Garamond';font-size:25px;font-weight:600;line-height:1.35;max-width:420px;min-height:110px;margin:10px 0 22px}
 .punch em{color:var(--gold)}
+.splat{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-50%) scale(.2);animation:splatIn .18s cubic-bezier(.2,1.6,.4,1) forwards;transition:opacity .6s}
+.splat.out{opacity:0}
+@keyframes splatIn{to{transform:translate(-50%,-50%) scale(1) rotate(-8deg)}}
 .flash{position:fixed;inset:0;background:#fff;z-index:998;pointer-events:none;opacity:0}
 .flash.go{animation:flash .5s ease-out}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
@@ -440,7 +443,7 @@ const sfx={
 function growl(){const c=ac();if(!c||A.muted)return {stop(){}};const t=c.currentTime;const o=c.createOscillator(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=62;f.type='lowpass';f.frequency.value=380;lfo.frequency.value=22;lg.gain.value=.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+12);const amp=c.createGain();amp.gain.value=.5;lfo.connect(lg);lg.connect(amp.gain);o.connect(f);f.connect(amp);amp.connect(g);g.connect(A.master);o.start();lfo.start();return{stop(){try{g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(.0001,c.currentTime,.05);o.stop(c.currentTime+.3);lfo.stop(c.currentTime+.3)}catch(e){}}}}
 
 /* ---------- music player ---------- */
-const SONGS=[['Bad','music/bad.mp3','3:56'],['No Hands','music/no-hands.mp3','4:44'],['Back Up','music/back-up.mp3','3:28'],['Nice Guys','music/nice-guys.mp3','2:53'],['Messy Boots','music/messy-boots.mp3','2:49'],['Erykah Badu','music/erykah-badu.mp3','4:48']];
+const SONGS=[['Bad','music/bad.m4a','3:56'],['No Hands','music/no-hands.m4a','4:44'],['Back Up','music/back-up.m4a','3:28'],['Nice Guys','music/nice-guys.m4a','2:53'],['Messy Boots','music/messy-boots.m4a','2:49'],['Erykah Badu','music/erykah-badu.m4a','4:48']];
 const PLAY_I='<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>',PAUSE_I='<svg viewBox="0 0 24 24"><rect x="6.5" y="5.2" width="3.8" height="13.6" rx="1.2" fill="currentColor"/><rect x="13.7" y="5.2" width="3.8" height="13.6" rx="1.2" fill="currentColor"/></svg>';
 const au=new Audio();au.preload='auto';au.setAttribute('playsinline','');
 const P={i:0,started:false,fresh:false,t:null,full:false};
@@ -721,13 +724,15 @@ $('#seal').onclick=async()=>{ac();startPlaylist();sfx.chime();const env=$('#env'
  $('#intro').classList.add('fade');await sleep(800);$('#intro').classList.add('hidden');
  runBird()};
 
+function splat(x,y){const r=(a,b)=>a+Math.random()*(b-a);let blobs='<circle r="20"/>';for(let k=0;k<11;k++){const a=Math.random()*6.283,d=r(16,44),rr=r(3,10);blobs+=`<circle cx="${(Math.cos(a)*d).toFixed(1)}" cy="${(Math.sin(a)*d).toFixed(1)}" r="${rr.toFixed(1)}"/>`;if(k<5)blobs+=`<ellipse cx="${(Math.cos(a)*d*.55).toFixed(1)}" cy="${(Math.sin(a)*d*.55).toFixed(1)}" rx="${(d*.45).toFixed(1)}" ry="${(rr*.55).toFixed(1)}" transform="rotate(${(a*57.3).toFixed(0)} ${(Math.cos(a)*d*.55).toFixed(1)} ${(Math.sin(a)*d*.55).toFixed(1)})"/>`}
+ const e=document.createElement('div');e.className='splat';e.style.left=x+'px';e.style.top=y+'px';e.innerHTML=`<svg viewBox="-60 -60 120 120" width="130" height="130"><g fill="#c8102e">${blobs}</g><circle cx="-7" cy="-7" r="5" fill="rgba(255,255,255,.35)"/></svg>`;document.body.appendChild(e);setTimeout(()=>e.classList.add('out'),1100);setTimeout(()=>e.remove(),1800)}
 async function runBird(){const b=$('#bird');b.classList.remove('hidden');const bird=$('#birdy'),sp=$('#speech'),pu=$('#punch');
  await sleep(300);bird.classList.add('in');for(let i=0;i<6;i++){tone(2400+i*120,.08,'sine',.05,i*.12)}
  await sleep(1700);bird.classList.add('perched');sp.classList.add('show');await typeOut(sp,'A little birdy told me it\'s your birthday...',45);
- await sleep(1300);flash();sfx.bang();$('#bang').classList.add('show');shakeEl(b);bird.style.opacity=0;feathers(...centerOf(bird));sp.classList.remove('show');
+ await sleep(1300);flash();sfx.bang();$('#bang').classList.add('show');shakeEl(b);const [bx,by]=centerOf(bird);bird.style.opacity=0;feathers(bx,by);splat(bx,by);burst(bx,by,28,{colors:['#c8102e','#e01e3c','#9b0d22','#ff3b5c'],type:'dot',speed:9,up:3});sp.classList.remove('show');
  await sleep(900);$('#bang').classList.remove('show');
- document.querySelector('#bird .stagebox').classList.add('shrink');await sleep(350);pu.innerHTML='<span></span>';await typeOut(pu.firstChild,'...and then I shot it, because it freaked me the fuck out.',34);
- await sleep(700);pu.insertAdjacentHTML('beforeend','<br><br><em></em>');await typeOut(pu.querySelector('em'),'Why was that bird talking??',45);
+ document.querySelector('#bird .stagebox').classList.add('shrink');await sleep(350);pu.innerHTML='<span></span>';await typeOut(pu.firstChild,'...and then I shot it because why the fuck was it talking?',38);
+ 
  await sleep(800);S.seenBird=true;save();$('#beginBtn').classList.remove('hidden');}
 $('#beginBtn').onclick=async()=>{sfx.chime();$('#bird').classList.add('fade');await sleep(700);$('#bird').classList.add('hidden');openBoard()};
 
@@ -877,12 +882,13 @@ async function runFinale(){const f=$('#finale');$('#dock').classList.add('hidden
  <div class="kicker">you made it to the Crown Jewel Palace</div>
  <div class="mem bigletter"><div class="wax">S</div><div class="from" style="text-align:center">a letter from Matthew</div>
  <p>Sis,</p><br>
+ <p>There are soooooo many memories not covered in this game. To make a game with everything, it would have to be called Life or something!! lololol</p><br>
  <p>There are literally thousands of other moments I could spend hours and hours retelling, but the point is you're my best friend.</p><br>
  <p>I'm so grateful for you and all the joy you bring into my life, and for our connection and our friendship.</p><br>
  <p>I admire your ability to stay curious about life despite all of the challenges you've faced, to keep an open heart despite all the times you've been burned, to keep searching within yourself despite all the times you've felt empty, and to keep the light on for others even when you're in darkness yourself.</p><br>
  <p>I've seen your highs and I've seen your lows, and whenever I think I've seen you at your best, you always surprise me again, which is how I know...</p><br>
  <p style="font-size:26px;font-weight:700;text-align:center;color:#0d6b66">the best is yet to come.</p><br>
- <p>I love you so much, and I would do anything for you. Happy birthday, Alyssa.</p>
+ <p>I love you so much, and I would do anything for you. Happy birthday, Alyssa 👀 😮 (since we're business professional now).</p>
  <p class="sig">Love always, Matthew</p></div>
  <div class="counter">memories still left to tell<b id="cnt">0</b></div>
  <div class="endbtns"><button class="btn ghost" id="backBoard">Revisit the road</button><button class="btn gold" id="again">Play it all again</button></div>`;
