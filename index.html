@@ -214,6 +214,8 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 .tring{position:absolute;width:170px;height:170px;border-radius:50%;border:5px solid var(--sea);box-shadow:0 0 18px var(--sea);pointer-events:none}
 .slaptext{position:absolute;font-family:Bungee;font-size:44px;color:#fff;-webkit-text-stroke:2px #c2185b;text-shadow:4px 4px 0 var(--rose);pointer-events:none;animation:pop .7s forwards}
 @keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:1}40%{transform:scale(1.2) rotate(-6deg)}100%{transform:scale(1) translateY(-40px) rotate(-6deg);opacity:0}}
+.oof{position:absolute;font-family:'Cormorant Garamond';font-style:italic;font-weight:700;font-size:28px;color:#fffaf0;text-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none;animation:oof .95s ease-out forwards}
+@keyframes oof{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-38px) scale(1)}}
 .hand{position:absolute;font-size:80px;pointer-events:none;animation:hand .25s ease-out forwards}
 @keyframes hand{0%{transform:translate(160px,-80px) rotate(40deg)}100%{transform:translate(0,0) rotate(0)}}
 .slots{display:flex;gap:10px;padding:16px;border-radius:24px;background:linear-gradient(145deg,#f4d58d,#c9a24a);box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 0 0 3px #fff3cf;margin:10px 0 18px}
@@ -533,7 +535,7 @@ G.tortilla=(st,done)=>{
  function go(){round++;st.querySelector('#tr').textContent=round;s=2.8;running=true;start=performance.now();const dur=rand(1700,2300);
   const f=(t)=>{if(!running)return;s=2.8-(t-start)/dur*2.4;ring.style.transform=`scale(${s})`;if(s<=.35){running=false;judge(99)}else raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
  function judge(v){const d=Math.abs(v-1);let lab,pts;if(v===99){lab='WHIFF!';pts=0;sfx.lose()}else if(d<.12){lab='PERFECT SLAP!';pts=2}else if(d<.35){lab='SLAP!';pts=1}else{lab='WHIFF!';pts=0;sfx.lose()}
-  score+=pts;if(pts){sfx.slap();tt.classList.add('squash');setTimeout(()=>tt.classList.remove('squash'),140);const h=document.createElement('div');h.className='hand';h.textContent='🖐️';zone.appendChild(h);setTimeout(()=>h.remove(),500);burst(...centerOf(tt),pts*20,{colors:['#fbe7b5','#f0cf87','#fff','#7fe3cf']});shakeEl($('#panel'))}
+  score+=pts;if(pts){sfx.slap();tt.classList.add('squash');setTimeout(()=>tt.classList.remove('squash'),140);const h=document.createElement('div');h.className='hand';h.textContent='🖐🏼';zone.appendChild(h);setTimeout(()=>h.remove(),500);burst(...centerOf(tt),pts*20,{colors:['#fbe7b5','#f0cf87','#fff','#7fe3cf']});shuffle(['oof','oop','ooh']).slice(0,pts).forEach((w,k)=>setTimeout(()=>{const o=document.createElement('div');o.className='oof';o.textContent=w;o.style.left=(k?rand(58,78):rand(4,24))+'%';o.style.top=rand(12,62)+'%';zone.appendChild(o);setTimeout(()=>o.remove(),1000)},k*160));shakeEl($('#panel'))}
   const p=document.createElement('div');p.className='slaptext';p.textContent=lab;zone.appendChild(p);setTimeout(()=>p.remove(),800);
   st.querySelector('#tscore').textContent='Slap score: '+score;
   if(round<3)setTimeout(go,1000);else setTimeout(()=>done(score>=4?{title:'TORTILLA CHAMPION',line:`${score} out of 6 slap points. You're still the tortilla slap champ.`}:{title:'The tortilla wins this time',line:`${score} out of 6 slap points. We need a rematch in person.`}),1100)}
