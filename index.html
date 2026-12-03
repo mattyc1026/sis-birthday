@@ -123,7 +123,9 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 .speech::after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-10px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
 .speech.show{opacity:1}
 .bang{position:absolute;left:50%;top:120px;transform:translate(-50%,0) scale(0) rotate(-12deg);font-family:Bungee;font-size:64px;color:#fff;-webkit-text-stroke:3px #c2185b;text-shadow:6px 6px 0 #ff8fb8;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
-.bang.show{transform:translate(-50%,0) scale(1) rotate(-12deg)}
+.bang.show{transform:translate(-50%,0) scale(1) rotate(-12deg);opacity:1;visibility:visible}
+.bang{opacity:0;visibility:hidden}
+#bird .stagebox.shrink #birdy,#bird .stagebox.shrink .speech,#bird .stagebox.shrink .bang{display:none}
 .punch{font-family:'Cormorant Garamond';font-size:25px;font-weight:600;line-height:1.35;max-width:420px;min-height:110px;margin:10px 0 22px}
 .punch em{color:var(--gold)}
 .splat{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-50%) scale(.2);animation:splatIn .18s cubic-bezier(.2,1.6,.4,1) forwards;transition:opacity .6s}
