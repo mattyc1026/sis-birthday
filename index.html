@@ -458,7 +458,7 @@ function updPlay(){const on=!au.paused;$('#plPlay').innerHTML=on?PAUSE_I:PLAY_I;
 function openFull(){clearTimeout(P.t);P.full=true;pl.classList.remove('compact','closed')}
 function collapse(){clearTimeout(P.t);P.full=false;pl.classList.add('closed');setTimeout(()=>{mb.classList.remove('bump');void mb.offsetWidth;mb.classList.add('bump')},380)}
 function announce(){if(P.full)return;clearTimeout(P.t);pl.classList.add('compact');pl.classList.remove('closed');P.t=setTimeout(collapse,4200)}
-const CUES={0:[48,55.5,62.75,114,121.225,129,174.8,182.65,189.8]};let lastT=0,cueRaf;
+const CUES={0:[48,55.5,62.75,114.45,121.225,129,174.8,182.65,189.8]};let lastT=0,cueRaf;
 function oops(){const o=document.createElement('div');o.className='oops';o.textContent='OOPS!';document.body.appendChild(o);setTimeout(()=>{burst(W/2,H*.46,45,{colors:['#ff8fb8','#ffd1e3','#fff','#7fe3cf'],speed:13,up:0});tone(900,.06,'triangle',.12,0,300)},350);setTimeout(()=>o.remove(),450)}
 function cueLoop(){const t=au.currentTime,list=CUES[P.i];if(list&&t>=lastT&&t-lastT<.6){for(const c of list)if(lastT<c&&c<=t)oops()}lastT=t;if(!au.paused)cueRaf=requestAnimationFrame(cueLoop)}
 au.addEventListener('playing',()=>{lastT=au.currentTime;cancelAnimationFrame(cueRaf);cueRaf=requestAnimationFrame(cueLoop);updPlay();if(P.fresh){P.fresh=false;announce()}});
