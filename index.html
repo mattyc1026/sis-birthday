@@ -489,7 +489,7 @@ G.cover=(st,done)=>{
  const end=once((r)=>{tb.stop();st.querySelector('.door').classList.remove('knock');done(r)});
  opts.forEach(([t,ok])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{
    box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-   if(ok){b.classList.add('right');sfx.win();burst(...centerOf(b),50);setTimeout(()=>end({title:'LEGENDARY.',line:'Zero context. Full commitment. Exactly what the real Sis said.'}),700)}
+   if(ok){b.classList.add('right');sfx.win();burst(...centerOf(b),50);setTimeout(()=>end({title:'LEGENDARY.',line:'Zero context but you peeped something was awry.'}),700)}
    else{b.classList.add('wrong');sfx.lose();setTimeout(()=>end({title:'Respectable...',line:'...but the real Sis went with "his cat is sick." With zero information. Iconic.'}),700)}
  };box.appendChild(b)});
  tb=timerBar(st,20000,()=>end({title:'Mona is still standing there...',line:'The real Sis didn\'t even hesitate: "his cat is sick."'}));
