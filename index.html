@@ -609,7 +609,7 @@ function save(){store.set(S)}
 /* ---------- intro ---------- */
 $('#seal').onclick=async()=>{ac();startMusic();sfx.chime();const env=$('#env');env.classList.add('open');$('#hint').style.opacity=0;burst(...centerOf($('#seal')),80,{up:4});await sleep(2600);
  $('#intro').classList.add('fade');await sleep(800);$('#intro').classList.add('hidden');
- if(S.seenBird){openBoard()}else runBird()};
+ runBird()};
 
 async function runBird(){const b=$('#bird');b.classList.remove('hidden');const bird=$('#birdy'),sp=$('#speech'),pu=$('#punch');
  await sleep(300);bird.classList.add('in');for(let i=0;i<6;i++){tone(2400+i*120,.08,'sine',.05,i*.12)}
