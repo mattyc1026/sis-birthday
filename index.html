@@ -249,7 +249,7 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 .room .it{position:absolute;line-height:1}
 .dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 95px at var(--x,50%) var(--y,50%),rgba(0,0,0,0) 0,rgba(0,0,0,.25) 55%,rgba(1,4,6,.97) 100%)}
 .clock{font-family:Bungee;color:#ff3b5c;text-shadow:0 0 10px #ff3b5c;font-size:22px}
-.scare{position:fixed;inset:0;z-index:400;background:#000;display:flex;align-items:center;justify-content:center;font-family:Bungee;font-size:clamp(48px,15vw,90px);color:#ff2d55;text-shadow:0 0 30px #ff2d55;animation:shake .12s infinite}
+.scare{position:fixed;inset:0;z-index:400;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 18px;line-height:1.12;font-family:Bungee;font-size:clamp(34px,10.5vw,70px);color:#ff2d55;text-shadow:0 0 30px #ff2d55;animation:shake .12s infinite}
 .house{position:relative;width:100%;max-width:330px;margin:0 auto}
 .roof{width:0;height:0;margin:0 auto;border-left:165px solid transparent;border-right:165px solid transparent;border-bottom:70px solid #c9a24a;filter:drop-shadow(0 -2px 0 #f4d58d)}
 .floors{background:linear-gradient(#e8fbf6,#c6f0e6);border-radius:0 0 10px 10px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
@@ -605,7 +605,7 @@ G.haunt=(st,done)=>{
  const mv=e=>{const r=rm.getBoundingClientRect();dk.style.setProperty('--x',(e.clientX-r.left)+'px');dk.style.setProperty('--y',(e.clientY-r.top)+'px')};
  rm.addEventListener('pointermove',mv);rm.addEventListener('pointerdown',mv);
  sfx.snore();const sn=setInterval(sfx.snore,2200);
- const go=once(async()=>{clearInterval(sn);const s=document.createElement('div');s.className='scare';s.textContent='#@!%&$*!!!';document.body.appendChild(s);flash();sfx.scream();if(navigator.vibrate)navigator.vibrate([200,60,200]);await sleep(1500);s.remove();done({title:'BASED ON A TRUE STORY',line:'That was scarier than any horror movie you\'ve ever watched, and I was asleep the whole time.'})});
+ const go=once(async()=>{clearInterval(sn);const s=document.createElement('div');s.className='scare';s.textContent='COCK A DOODLE TITTY FUCKIN DOO, BITCH';document.body.appendChild(s);flash();sfx.scream();if(navigator.vibrate)navigator.vibrate([200,60,200]);await sleep(2600);s.remove();done({title:'BASED ON A TRUE STORY',line:'That was scarier than any horror movie you\'ve ever watched.'})});
  st.querySelector('#sleeper').addEventListener('pointerdown',e=>{e.stopPropagation();go()});
  setTimeout(go,30000);
 };
@@ -703,7 +703,7 @@ const ST=[
  {n:'Tortilla Slap Arena',land:'Arena of Legends',ic:'🫓',ins:'SLAP IT!',g:'tortilla',mt:'The Tortilla Slap Game',m:'The tortilla slap game. I\'m not even gonna explain this one because it\'s just ours, and it still makes me laugh every time I think about it.'},
  {n:'The Craving Carousel',land:'Boardwalk of Binges',ic:'🎰',ins:'SPIN!',g:'slots',mt:'Your Current Obsession',m:'You\'ve always done this thing where you go all in on one food or drink and have it all the time, and then one day you\'ve had your fix and then you\'re done. And I love that for you.'},
  {n:'Oceanside Pizza Palace',land:'Realm of Bad Decisions',ic:'🍕',ins:'CATCH THE PIZZA!',g:'pizza',mt:'The Oceanside Incident',m:'That night at your house in Oceanside, I got way too drunk, ate pizza like a raccoon, went on and on about Sharpay from the Disney Channel having rocks, then tried to attack John and fell flat on my face. You still let me come back after that, so I know you love me.'},
- {n:'The 4 AM Haunting',land:'Haunted Hollow',ic:'🕯️',ins:'FIND THE NOISE...',g:'haunt',mt:'The 4 AM Scream',m:'We were in the living room around 4 or 5 in the morning when it was totally quiet, and I hollered something extremely obscene in my sleep at full volume. I scared you half to death and I didn\'t even know I did it.'},
+ {n:'The 4 AM Haunting',land:'Haunted Hollow',ic:'🕯️',ins:'FIND THE NOISE...',g:'haunt',mt:'The 4 AM Scream',m:'It was early in the morning, and I sat straight up, stared you dead in your eyes, and then shouted something absurd and obscene at full volume. It actually upset you because it was at a time when our parents hadn\'t been particularly fond of us. Looking back, when were they ever, so who cares. LOL'},
  {n:'FaceTime Phantom Manor',land:'Upstairs, Apparently',ic:'📱',ins:'FIND SIS!',g:'facetime',mt:'The FaceTime Phantom',m:'I was on FaceTime with you, you went upstairs, and when you came back to the phone you caught me having a whole conversation with myself. I was so confused because I really thought I\'d been talking to you the whole time.'},
  {n:'The Window of Truth',land:'Street of Hard Truths',ic:'🪟',ins:'SLAM THE WINDOWS!',g:'windows',mt:'The Window',m:'"hey..... you\'re gay." From the window. Iconic. And timeless!'},
  {n:'The Lost Footage Vault',land:'Archives of the Lost',ic:'🎞️',ins:'SCRATCH!',g:'scratch',mt:'The Lost Footage',m:'You put on that hazmat suit and looked exactly like an Oompa Loompa, so obviously we had to make a whole video. I can\'t find it anywhere and I wish I could. If it ever turns up, we\'re watching it on Oompa Loop.'},
