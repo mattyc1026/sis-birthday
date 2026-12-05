@@ -225,6 +225,14 @@ canvas#fx{position:fixed;inset:0;z-index:999;pointer-events:none}
 @keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:1}40%{transform:scale(1.2) rotate(-6deg)}100%{transform:scale(1) translateY(-40px) rotate(-6deg);opacity:0}}
 .oof{position:absolute;font-family:'Cormorant Garamond';font-style:italic;font-weight:700;font-size:28px;color:#fffaf0;text-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none;animation:oof .95s ease-out forwards}
 @keyframes oof{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-38px) scale(1)}}
+.shedid{position:absolute;left:50%;top:38%;width:260px;margin-left:-130px;text-align:center;font-family:Bungee;font-size:27px;line-height:1.1;color:#fff;-webkit-text-stroke:1.5px #c2185b;text-shadow:3px 3px 0 var(--rose),0 0 18px rgba(255,255,255,.6);pointer-events:none;z-index:6;animation:shedid 1.9s ease forwards}
+@keyframes shedid{0%{transform:scale(.3) rotate(-8deg);opacity:0}10%{transform:scale(1.15) rotate(-5deg);opacity:1}20%{transform:scale(1) rotate(-5deg)}82%{opacity:1;transform:scale(1) rotate(-5deg)}100%{opacity:0;transform:scale(1) translateY(-24px) rotate(-5deg)}}
+.rating{font-family:'Cormorant Garamond';font-style:italic;font-size:17px;color:var(--mint)}
+.rating b{display:block;font-family:Bungee;font-style:normal;font-size:24px;line-height:1.15;color:var(--gold);margin-top:2px}
+.ladder{margin:12px auto 0;max-width:330px;text-align:left;font-family:Quicksand;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.ladder div{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-radius:12px;color:var(--mint);background:rgba(255,255,255,.05)}
+.ladder div span:last-child{text-align:right;font-weight:700}
+.ladder .me{background:linear-gradient(135deg,#fffaf0,var(--gold));color:#4a3300;font-weight:700;box-shadow:0 0 0 1.5px #fff,0 6px 18px rgba(244,213,141,.4)}
 .oops{position:fixed;left:50%;top:46%;z-index:990;pointer-events:none;font-family:Bungee;font-size:clamp(70px,24vw,130px);line-height:1;color:#ff8fb8;-webkit-text-stroke:4px #fff;text-shadow:0 7px 0 #c2185b,0 14px 34px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(.15);animation:oops .42s cubic-bezier(.3,1.4,.5,1) forwards;white-space:nowrap}
 .oops::after{content:"";position:absolute;left:18%;top:16%;width:22%;height:16%;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-20deg);filter:blur(2px)}
 @keyframes oops{0%{transform:translate(-50%,-50%) scale(.15);opacity:.85}55%{transform:translate(-50%,-50%) scale(1.06,.95);opacity:1}70%{transform:translate(-50%,-50%) scale(.97,1.04)}84%{transform:translate(-50%,-50%) scale(1.12);opacity:1}100%{transform:translate(-50%,-50%) scale(1.55);opacity:0}}
@@ -480,6 +488,11 @@ document.addEventListener('pointerdown',e=>{if(P.full&&!pl.contains(e.target)&&!
 $('#soundBtn').onclick=()=>{ac();A.muted=!A.muted;au.muted=A.muted;$('#soundBtn').classList.toggle('off',A.muted);if(A.master)A.master.gain.setTargetAtTime(A.muted?0:.8,A.ctx.currentTime,.05)};
 updPlay();renderList();
 
+/* ---------- voice clip ---------- */
+const CLIP={buf:null,loading:null};
+function loadClip(){const c=ac();if(!c)return Promise.resolve(null);if(CLIP.buf)return Promise.resolve(CLIP.buf);if(!CLIP.loading)CLIP.loading=fetch('sfx/she-did.m4a').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>c.decodeAudioData(b,res,rej))).then(b=>CLIP.buf=b).catch(()=>{CLIP.loading=null;return null});return CLIP.loading}
+async function playClip(){const c=ac();const b=await loadClip();if(!b||!c||A.muted)return;const was=!au.paused;if(was)au.pause();const src=c.createBufferSource(),g=c.createGain();src.buffer=b;g.gain.value=1.3;src.connect(g);g.connect(A.master);src.onended=()=>{if(was)au.play().catch(()=>{})};src.start()}
+
 /* ---------- particles ---------- */
 const bg=$('#bg'),bc=bg.getContext('2d'),fx=$('#fx'),fc=fx.getContext('2d');let W,H;const DPR=Math.min(2,window.devicePixelRatio||1);
 function rs(){W=innerWidth;H=innerHeight;bg.width=W;bg.height=H;bg.style.width=W+'px';bg.style.height=H+'px';fx.width=W*DPR;fx.height=H*DPR;fx.style.width=W+'px';fx.style.height=H+'px';fc.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
@@ -578,18 +591,27 @@ G.slots=(st,done)=>{
 
 G.pizza=(st,done)=>{
  st.innerHTML=`<div class="gtitle">Drag to catch 🍕 &nbsp;·&nbsp; dodge Sharpay's rocks 💎</div><div class="field" id="pf"><div class="hud">🍕 <span id="ps">0</span></div><div class="player" id="pl">😋</div></div>`;
- const f=st.querySelector('#pf'),pl=st.querySelector('#pl');let fw=f.clientWidth,fh=f.clientHeight,px=fw/2,score=0,items=[],running=true,last=0,spawnT=0,t0=performance.now();
- pl.style.left=px+'px';
+ const f=st.querySelector('#pf'),pl=st.querySelector('#pl');let fw=f.clientWidth,fh=f.clientHeight,px=fw/2,score=0,rocksHit=0,items=[],running=true,last=0,spawnT=0,t0=performance.now();
+ loadClip();pl.style.left=px+'px';
  const mv=e=>{const r=f.getBoundingClientRect();px=Math.max(24,Math.min(fw-24,e.clientX-r.left));pl.style.left=px+'px'};
  f.addEventListener('pointermove',mv);f.addEventListener('pointerdown',mv);
- function frame(t){if(!running)return;const dt=Math.min(40,t-(last||t));last=t;spawnT-=dt;const el=(t-t0)/1000;
-  if(spawnT<=0){spawnT=rand(450,700);const rock=Math.random()<.4;const d=document.createElement('div');d.className='faller'+(rock?' rock':'');d.textContent=rock?'💎':'🍕';f.appendChild(d);items.push({d,x:rand(20,fw-20),y:-40,v:rand(1.8,2.8),rock})}
+ function frame(t){if(!running)return;const dt=Math.min(40,t-(last||t));last=t;spawnT-=dt;const prog=Math.min(1,(t-t0)/60000),mul=1+3.6*Math.pow(prog,1.6);
+  if(spawnT<=0){spawnT=rand(420,620)/(1+2.6*Math.pow(prog,1.3));const rock=Math.random()<.62;const d=document.createElement('div');d.className='faller'+(rock?' rock':'');d.textContent=rock?'💎':'🍕';f.appendChild(d);items.push({d,x:rand(20,fw-20),y:-40,v:(rock?rand(2.5,3.5):rand(1.8,2.6))*mul,rock})}
   for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt/16;it.d.style.transform=`translate(${it.x-19}px,${it.y}px)`;
-   if(it.y>fh-80&&it.y<fh-20&&Math.abs(it.x-px)<40){it.d.remove();items.splice(i,1);if(it.rock){score=Math.max(0,score-1);sfx.thud();shakeEl(f);pl.textContent='😵';const t=document.createElement('div');t.className='slaptext';t.style.cssText='font-size:26px;left:50%;top:40%;margin-left:-120px;width:240px;text-align:center';t.textContent="SHE DID, ACTUALLY";f.appendChild(t);setTimeout(()=>t.remove(),800)}else{score++;sfx.pop();pl.textContent='😋';burst(...centerOf(pl),10,{colors:['#f4d58d','#ff8fb8','#fff']})}st.querySelector('#ps').textContent=score;continue}
+   if(it.y>fh-86&&it.y<fh-14&&Math.abs(it.x-px)<40){it.d.remove();items.splice(i,1);
+    if(it.rock){score=Math.max(0,score-1);rocksHit++;sfx.thud();shakeEl(f);pl.textContent='😵';
+     if(rocksHit===1)playClip();
+     else{const t=document.createElement('div');t.className='shedid';t.textContent='SHE DID, ACTUALLY';f.appendChild(t);setTimeout(()=>t.remove(),1900)}}
+    else{score++;sfx.pop();pl.textContent='😋';burst(...centerOf(pl),10,{colors:['#f4d58d','#ff8fb8','#fff']})}
+    st.querySelector('#ps').textContent=score;continue}
    if(it.y>fh){it.d.remove();items.splice(i,1)}}
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
- timerBar(st,60000,async()=>{running=false;items.forEach(i=>i.d.remove());pl.textContent='🥴';await sleep(600);pl.classList.add('plant');sfx.thud();shakeEl(f);await sleep(900);done({title:`${score} SLICES OF SLOPPY PIZZA`,line:'...and then I tried to fight John and fell flat on my face.'})});
+ timerBar(st,60000,async()=>{running=false;items.forEach(i=>i.d.remove());pl.textContent='🥴';await sleep(600);pl.classList.add('plant');sfx.thud();shakeEl(f);await sleep(900);
+  if(rocksHit===0)playClip();
+  const R=[[0,10,'Basic bitch'],[11,20,'Mid'],[21,30,'Glowed up'],[31,40,'Girl boss type shit'],[41,1e9,"You can't use my skibidi toilet"]];const me=R.findIndex(r=>score>=r[0]&&score<=r[1]);
+  const ladder=`<div class="rating">Your rating<b>${R[me][2]}</b></div><div class="ladder">${R.map((r,k)=>`<div class="${k===me?'me':''}"><span>${r[1]>1e8?r[0]+'+':r[0]+' to '+r[1]} slices</span><span>${r[2]}</span></div>`).join('')}</div><div style="margin-top:14px">...and then I tried to fight John and fell flat on my face.</div>`;
+  done({title:`${score} SLICES OF SLOPPY PIZZA`,line:ladder})});
 };
 
 G.haunt=(st,done)=>{
@@ -702,7 +724,7 @@ const ST=[
  {n:'Gerald\'s Growling Grotto',land:'The Read the Room Wilds',ic:'🐈‍⬛',ins:'READ THE ROOM!',g:'gerald',mt:'Gerald\'s Warning',m:'You came up to visit me in Montebello and met Chloe\'s cat, Gerald. His fat ass started making that low rumbling, long drawn out meow that actually wasn\'t a meow and was just him getting upset and about to claw the shit out of you. And you were like "awwww hi kitty" LMFAO. I was like he\'s NOT being friendly. LOLOL. Point is that you try your best to see the good in everyone.'},
  {n:'Tortilla Slap Arena',land:'Arena of Legends',ic:'🫓',ins:'SLAP IT!',g:'tortilla',mt:'The Tortilla Slap Game',m:'The tortilla slap game. I\'m not even gonna explain this one because it\'s just ours, and it still makes me laugh every time I think about it.'},
  {n:'The Craving Carousel',land:'Boardwalk of Binges',ic:'🎰',ins:'SPIN!',g:'slots',mt:'Your Current Obsession',m:'You\'ve always done this thing where you go all in on one food or drink and have it all the time, and then one day you\'ve had your fix and then you\'re done. And I love that for you.'},
- {n:'Oceanside Pizza Palace',land:'Realm of Bad Decisions',ic:'🍕',ins:'CATCH THE PIZZA!',g:'pizza',mt:'The Oceanside Incident',m:'That night at your house in Oceanside, I got way too drunk, ate pizza like a raccoon, went on and on about Sharpay from the Disney Channel having rocks, then tried to attack John and fell flat on my face. You still let me come back after that, so I know you love me.'},
+ {n:'Sloppy Pizza Party',land:'Realm of Bad Decisions',ic:'🍕',ins:'CATCH THE PIZZA!',g:'pizza',mt:'The Oceanside Incident',m:'That night at your house in Oceanside, I got way too drunk, ate pizza like a raccoon, went on and on about Sharpay from the Disney Channel having rocks, then tried to attack John and fell flat on my face. You still let me come back after that, so I know you love me.'},
  {n:'The 5 AM Haunting',land:'Haunted Hollow',ic:'🕯️',ins:'FIND THE NOISE...',g:'haunt',mt:'The 5 AM Scream',m:'It was early in the morning, and I sat straight up, stared you dead in your eyes, and then shouted something absurd and obscene at full volume. It actually upset you because it was at a time when our parents hadn\'t been particularly fond of us. Looking back, when were they ever? So who cares. LOL'},
  {n:'FaceTime Phantom Manor',land:'Upstairs, Apparently',ic:'📱',ins:'FIND SIS!',g:'facetime',mt:'The FaceTime Phantom',m:'I was on FaceTime with you, you went upstairs, and when you came back to the phone you caught me having a whole conversation with myself. I was so confused because I really thought I\'d been talking to you the whole time. WHO WAS THAT!??'},
  {n:'The Window of Truth',land:'Street of Hard Truths',ic:'🪟',ins:'SLAM THE WINDOWS!',g:'windows',mt:'The Window',m:'"hey..... you\'re gay." From the window. Iconic.. and true!'},
