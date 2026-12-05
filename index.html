@@ -490,7 +490,7 @@ updPlay();renderList();
 
 /* ---------- voice clip ---------- */
 const CLIP={buf:null,loading:null};
-function loadClip(){const c=ac();if(!c)return Promise.resolve(null);if(CLIP.buf)return Promise.resolve(CLIP.buf);if(!CLIP.loading)CLIP.loading=fetch('sfx/she-did.m4a').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>c.decodeAudioData(b,res,rej))).then(b=>CLIP.buf=b).catch(()=>{CLIP.loading=null;return null});return CLIP.loading}
+function loadClip(){const c=ac();if(!c)return Promise.resolve(null);if(CLIP.buf)return Promise.resolve(CLIP.buf);if(!CLIP.loading)CLIP.loading=fetch('sfx/she-did.m4a?v=2').then(r=>r.arrayBuffer()).then(b=>new Promise((res,rej)=>c.decodeAudioData(b,res,rej))).then(b=>CLIP.buf=b).catch(()=>{CLIP.loading=null;return null});return CLIP.loading}
 async function playClip(){const c=ac();const b=await loadClip();if(!b||!c||A.muted)return;const was=!au.paused;if(was)au.pause();const src=c.createBufferSource(),g=c.createGain();src.buffer=b;g.gain.value=1.3;src.connect(g);g.connect(A.master);src.onended=()=>{if(was)au.play().catch(()=>{})};src.start()}
 
 /* ---------- particles ---------- */
